@@ -4,7 +4,9 @@
 * ### [Acknowledgements](https://github.com/RMGDFT/rmgdft/wiki/_new#acknowledgements)
 * ### [Partial list of papers using RMG](https://github.com/RMGDFT/rmgdft/wiki/_new#partial-list-of-papers-using-rmg)
 
-# Introduction
+***
+
+## Introduction
 RMG is a DFT-based electronic structure code developed at North Carolina State University. The original version was written in 1993-1994 and it has been updated and expanded continuously since that time. It uses real-space meshes to represent the wavefunctions, the charge density, and the ionic pseudopotentials. The real-space formulation is advantageous for parallelization, because each processor can be assigned a region of space, and for convergence acceleration, since multiple length scales can be dealt with separately. Both norm-conserving and ultrasoft pseudopotentials (UPPs) are allowed. For both efficiency and accuracy, our implementation of UPPs uses three grids, for the wave functions, the charge density and the short-ranged projectors associated with UPPs. To further reduce the grid density, high-order Mehrstellen discretizations were developed, as an alternative to central difference discretization of the kinetic energy operator. The Mehrstellen discretization employs a weighted sum of the wavefunction and potential values to improve the accuracy of the discretization of the entire differential equation, not just the kinetic energy operator. For a given discretization order, it is also significantly shorter range than central difference formulas, decreasing communication needs in a parallel implementation.
 
 The parallelization strategy for the main RMG routines employs a mixed programming model that utilizes MPI, OpenMP and Posix threads. Domain decomposition is used to assign different regions of space to different cores, and a domain may span an entire node, consisting of, e.g., 16 cores on a Cray XK6. This greatly reduces the required communications and makes the communication latency more uniform. The orbitals are processed in blocks and do local synchronization within nodes at specific points of the SCF cycle, greatly reducing the need for global synchronization. The RMG code scales nearly linearly up to 100k processor cores and 20k GPUs on Cray XK6. It is expected to also scale well on large parallel clusters that include low-latency, high speed switches, such as InfiniBand.
@@ -13,18 +15,18 @@ RMG can be used through a Graphical User Interface (GUI) or text input. Both acc
 
 The RMG code suite consists of several modules. The current distribution contains the code needed to perform DFT calculations for a large number of atoms. Other modules, planned to be released in the future will: (i) perform quantum transport calculations for nanoscale devices using an optimized localized basis, and (ii) execute hybrid DFT calculations that embed a full density-functional region (e.g., containing a biomolecule and its first solvation shell) into a larger "solvent" region treated by the much simpler orbital-free DFT method, which works well for closed shell molecules (e.g., water).
 
-# Licenses
+## Licenses
 The main RMG code is licensed under the GPL v2 while RmgLib is covered by the modified BSD license.
 
-# Development directions
+## Development directions
 RMG was originally written in C with small portions in Fortran 77. Over time as features were added, this led to some issues with ease of maintenance so the decision was made to improve the modularity of the code and rewrite significant portions in C++. The C++11 std was targeted since it has native cross platform support for threading which is necessary for a hybrid MPI/threads implementation. This process is not entirely complete but as of November 2014 large portions of the code have been rewritten in C++. Additionally a separate library has been created that encapsulates much of the basic functionality needed to implement massively parallel solvers for certain types of differential equations.
 
 Another development focus has been GPU integration. Currently RMG makes effective use of Nvidia GPU's to accelerate a number of computational tasks. Future work will provide support for AMD and Intel accelerators as well as extending the areas where GPU's are used in the code base.
 
-# Acknowledgements
+## Acknowledgements
 The RMG source includes Spglib for working with crystal symmetries and the libxc library of exchange correlation functionals.
 
-# Partial list of papers using RMG
+## Partial list of papers using RMG
 **"2x4 GaP(100) surface: atomic structure and optical anisotropy"**, A. M. Frisch, W. G. Schmidt, J. Bernholc, M. Pristovsek, N. Esser and W. Richter, Phys. Rev. B 60, 2488 (1999).
 
 **"Mechanical Properties and Electronic Transport in Carbon Nanotubes"**, J. Bernholc, M. Buongiorno Nardelli, J.-L. Fattebert, D. Orlikowski, R. Roland and Q. Zhao, in "Nanotubes," edited by D. Tomanek and R. J. Enbody, Kluwer Academic Publishing (2000).
