@@ -1,7 +1,7 @@
-* ### [Introduction](https://github.com/RMGDFT/rmgdft/wiki/_new#introduction)
-* ### [Licenses](https://github.com/RMGDFT/rmgdft/wiki/_new#licenses)
-* ### [Development directions](https://github.com/RMGDFT/rmgdft/wiki/_new#development-directions)
-* ### [Acknowledgements](https://github.com/RMGDFT/rmgdft/wiki/_new#acknowledgements)
+* ### [Introduction](https://github.com/RMGDFT/rmgdft/wiki#introduction-1)
+* ### [Licenses](https://github.com/RMGDFT/rmgdft/wiki/_new#licenses-1)
+* ### [Development directions](https://github.com/RMGDFT/rmgdft/wiki/_new#development-directions-1)
+* ### [Acknowledgements](https://github.com/RMGDFT/rmgdft/wiki/_new#acknowledgements-1)
 * ### [Partial list of papers using RMG](https://github.com/RMGDFT/rmgdft/wiki#partial-list-of-papers-using-rmg-1)
 
 ***
