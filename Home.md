@@ -2,7 +2,7 @@
 * ### [Licenses](https://github.com/RMGDFT/rmgdft/wiki/_new#licenses)
 * ### [Development directions](https://github.com/RMGDFT/rmgdft/wiki/_new#development-directions)
 * ### [Acknowledgements](https://github.com/RMGDFT/rmgdft/wiki/_new#acknowledgements)
-* ### [Partial list of papers using RMG](https://github.com/RMGDFT/rmgdft/wiki/_new#partial-list-of-papers-using-rmg)
+* ### [Partial list of papers using RMG](https://github.com/RMGDFT/rmgdft/wiki#partial-list-of-papers-using-rmg-1)
 
 ***
 
