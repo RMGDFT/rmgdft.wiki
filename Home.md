@@ -130,3 +130,20 @@ The RMG source includes Spglib for working with crystal symmetries and the libxc
 **"Hybrid quantum simulations of biomolecules: the role of copper in neurodegenerative diseases"**, J. Bernholc, M. Hodak, W. Lu, and F. Rose, Proceedings of the 2010 Scientific Discovery through Advanced Computing (SciDAC) Conference, pp. 12-22 (2011).
 
 **"Scaling the RMG Quantum Mechanics Code"**, S. Moore, E. Briggs, M. Hodak, W. Lu, J. Bernholc, C. W. Lee, Proc. Extreme Scaling Workshop (BW-XSEDE '12). University of Illinois at Urbana-Champaign, Champaign, IL, USA, , Article 8 , 6 pages.# 
+
+“**Enzymatic Mechanism of Copper-Containing Nitrite Reductase,**” Y. Li, M. Hodak, and J. Bernholc, ACS Biochemistry, 54, 1233 (2015), http://dx.doi.org/10.1021/bi5007767.
+
+“**Charge Transport in DNA Nanowires,**” B. Tan, M. Hodak, W. Lu, and J. Bernholc, Phys. Rev. B 92, 075429 (2015), http://link.aps.org/doi/10.1103/PhysRevB.92.075429 
+
+ “**Mechanisms of NH3 and NO2 detection in carbon-nanotube-based sensors: An ab initio investigation,**” Y. Li, M. Hodak, W. Lu, and J. Bernholc, Carbon 101, 177 (2016). http://dx.doi.org/10.1016/j.carbon.2016.01.092
+
+ “**Selective sensing of ethylene and glucose using carbon-nanotube-based sensors: An ab initio investigation,**” Y. Li, M. Hodak, W. Lu, and J. Bernholc, Nanoscale 9, 1687-1698 (2017) http://dx.doi.org/10.1039/C6NR07371A 
+
+“**Controllable conversion of quasi-freestanding polymer chains to graphene nanoribbons,**” C. Ma, Z. Xiao, H. Zhang, L. Liang, J. Huang, W. Lu, K. Hong, J. Bernholc, A.-P. Li, Nature Communications 8, 14815 (2017) http://dx.doi.org/10.1038/ncomms14815 
+
+“**Binding of Copper and Cisplatin to Atox1 Is Mediated by Glutathione through the Formation of Metal−Sulfur Clusters,**” N. V. Dolgova, C. Yu, J. P. Cvitkovic, M. Hodak,K. H. Nienaber, K. L. Summers, J. J. H. Cotelesage, J. Bernholc, G. A. Kaminski, I. J. Pickering, G. N. George, and O. Y. Dmitriev. Biochemistry, 56, 3129 (2017), http://dx.doi.org/10.1021/acs.biochem.7b00293 
+
+ “**Design of Atomically Precise Nanoscale Negative Differential Resistance Devices,**“ Z. Xiao, C. Ma, J. Huang, L. Liang, W. Lu, K. Hong, B. G. Sumpter, A.-P. Li, J. Bernholc, Adv. Theory Simul. 2, 1800172 (2019), https://onlinelibrary.wiley.com/doi/epdf/10.1002/adts.201800172.
+
+“**Direct writing of heterostructures in single atomically precise graphene nanoribbons,**” C. Ma, Z. Xiao, J. Huang, L. Liang, W. Lu, K. Hong, B. G. Sumpter, J. Bernholc, A.-P. Li, Phys. Rev. Materials 3, 016001 (2019), https://journals.aps.org/prmaterials/abstract/10.1103/PhysRevMaterials.3.016001. 
+
