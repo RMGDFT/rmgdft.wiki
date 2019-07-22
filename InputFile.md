@@ -25,7 +25,7 @@
         description = "64 atom diamond cell test run at gamma point
         using a Vanderbilt ultrasoft pseudopotential"
 
-
+<pre>
     <b>Key name</b>     E_POINTS
     <b>Required:</b>     no
     <b>Key type:</b>     integer
@@ -1450,4 +1450,4 @@
     <b>Default:</b>      "None"
     <b>Allowed:</b>      "potential and charge density"  "wave functions"  "None"  
     <b>Description:</b>  z_average_output_mode.
-
+</pre>
