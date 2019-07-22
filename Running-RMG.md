@@ -9,7 +9,7 @@ which specifies that 6 MPI processes will be started with input options containe
 Unlike workstations, clusters are not commodities and their setup varies so widely that it's difficult to provide general running instructions. You should consult with your cluster administrators and review the documentation specific to your target platform for details on how to submit and run MPI jobs.
 
 ### Start mode
-RMG offers three starting modes controlled by the start_mode input option.
+RMG offers several starting modes controlled by the start_mode input option. A full list of the available options may be found at the [Input File Options Page](https://github.com/RMGDFT/rmgdft/wiki/Input-File-Options) and can also be viewed from the command line using the --help option.
 
 * **Random Start** - initial wavefunctions are set to random values. While useful in some situations an LCAO Start is usually a better choice.
 * **LCAO Start** - initial wavefunctions are generated using a linear combination of atomic orbitals. Preferred starting mode.
