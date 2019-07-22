@@ -1,14 +1,14 @@
-#Workstations
+### Workstations
 Modern workstations typically have 1-2 processors installed with each processor containing several physical CPU cores. With [hyperthreading](http://www.intel.com/content/www/us/en/architecture-and-technology/hyper-threading/hyper-threading-technology.html) or similar SMT technologies each physical core may appear as 2 or more logical cores to the OS and applications. For best performance the  number of MPI processes used during a calculation should not exceed the total number of logical cores. If the number of MPI processes used is less than the number of logical cores RMG will attempt to utilize the additional cores by using shared memory threads within each MPI process. The exact commands used to start a calculation vary depending on the specific MPI libraries your version of RMG was built with but a typical invocation for a version of RMG built using Openmpi would be.
 
 mpirun -np 6 ./rmg-cpu in.c60
 
 which specifies that 6 MPI processes will be started with input options contained in the file in.c60.
 
-#Clusters
+### Clusters
 Unlike workstations, clusters are not commodities and their setup varies so widely that it's difficult to provide general running instructions. You should consult with your cluster administrators and review the documentation specific to your target platform for details on how to submit and run MPI jobs.
 
-#Start mode
+### Start mode
 RMG offers three starting modes controlled by the start_mode input option.
 
 * **Random Start** - initial wavefunctions are set to random values. While useful in some situations an LCAO Start is usually a better choice.
@@ -17,13 +17,13 @@ RMG offers three starting modes controlled by the start_mode input option.
 
 
 
-#Calculation modes
+### Calculation modes
 
 * **Quench Electrons** - electron density and potentials are optimized variationally.
 * **Relax Structures** - atomic structure is relaxed.
 * **Band Structure Only** - band structures are calculated with fixed charge density and potentals. set kpoint_mesh="-1 1 1" and use the k point in the list of token kpoints="kx ky kz weight".
 
-#Output files
+### Output files
 
 If the PLPLOT library is installed then image files in png format are created as well as the data files. The files are prefixed by the input file name so if that is in.c60 then.
 
