@@ -1,4 +1,3 @@
-## Partial list of papers using RMG
 **"2x4 GaP(100) surface: atomic structure and optical anisotropy"**, A. M. Frisch, W. G. Schmidt, J. Bernholc, M. Pristovsek, N. Esser and W. Richter, Phys. Rev. B 60, 2488 (1999).
 
 **"Mechanical Properties and Electronic Transport in Carbon Nanotubes"**, J. Bernholc, M. Buongiorno Nardelli, J.-L. Fattebert, D. Orlikowski, R. Roland and Q. Zhao, in "Nanotubes," edited by D. Tomanek and R. J. Enbody, Kluwer Academic Publishing (2000).
