@@ -300,12 +300,14 @@
                   the cube of the number of eigenvectors the optimal value based on 
                   the fastest time to solution depends on the number of orbitals. If 
                   not specified explicitly or set to 0 RMG uses the following 
-                  algorithm to set the value. Number of orbitals <= 600 
-                  davidson_multiplier = "4" 600 < Number of orbitals <= 900 
-                  davidson_multiplier = "3" Number of orbitals > 900 
-                  davidson_multiplier = "2" For very large problems the N^3 scaling 
-                  makes even a factor of 2 prohibitively costly and the multigrid 
-                  solver is a better choice. 
+                  algorithm to set the value. 
+                  
+                  Number of orbitals <= 600 davidson_multiplier= "4" 
+                  600 < Number of orbitals <= 900 davidson_multiplier = "3" 
+                  Number of orbitals > 900 davidson_multiplier = "2" 
+                  
+                  For very large problems the N^3 scaling makes even a factor of 2 
+                  prohibitively costly and the multigrid solver is a better choice. 
 
     <b>Key name:</b>     description
     <b>Required:</b>     no
@@ -854,7 +856,8 @@
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
     <b>Default:</b>      "true"
-    <b>Description:</b>  
+    <b>Description:</b>  The initial ionic velocities for a molecular dyanamics run are 
+                  randomly initialized to the target temperature. 
 
     <b>Key name:</b>     md_steps_offset
     <b>Required:</b>     no
