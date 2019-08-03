@@ -1,4 +1,4 @@
-### Environment variables
+# Environment variables
 RMG is able to run in both pure MPI and hybrid mode. The mode is selected by setting environment variables that control the number of explicit threads used by RMG as well as implicit threading via OMP (both in RMG and in libraries that it links too such as BLAS).
 
 Assuming that your shell is bash the number of RMG threads used is set with
@@ -9,19 +9,21 @@ The number of OMP threads is set with
 
 `export OMP_NUM_THREADS=N`
 
-These are typically set to the same value of N but in some cases better performance can be achieved by setting them to different values. When `N=1` RMG is running in pure MPI mode while a value greater than 1 selects hybrid mode. Setting either variable to a value greater than the number of cores available for each MPI process will lead to poor performance and should be avoided.
+These are typically set to the same value of N but in some cases better performance can be achieved by setting them to different values. When `N=1` RMG is running in pure MPI mode while a value greater than 1 selects hybrid mode. Setting either variable to a value greater than the number of cores available for each MPI process will lead to poor performance and should be avoided. The `OMP_WAIT_POLICY` environment variable may also impact performance and the best results are usually obtained using.
+
+`export OMP_WAIT_POLICY=passive`
  
-### Workstations
+# Workstations
 Modern workstations typically have 1-2 processors installed with each processor containing several physical CPU cores. With [hyperthreading](http://www.intel.com/content/www/us/en/architecture-and-technology/hyper-threading/hyper-threading-technology.html) or similar SMT technologies each physical core may appear as 2 or more logical cores to the OS and applications. For best performance the  number of MPI processes used during a calculation should not exceed the total number of logical cores. If the number of MPI processes used is less than the number of logical cores RMG will attempt to utilize the additional cores by using shared memory threads within each MPI process. The exact commands used to start a calculation vary depending on the specific MPI libraries your version of RMG was built with but a typical invocation for a version of RMG built using Openmpi would be.
 
 mpirun -np 6 ./rmg-cpu in.c60
 
 which specifies that 6 MPI processes will be started with input options contained in the file in.c60.
 
-### Clusters
+# Clusters
 Unlike workstations, clusters are not commodities and their setup varies so widely that it's difficult to provide general running instructions. You should consult with your cluster administrators and review the documentation specific to your target platform for details on how to submit and run MPI jobs.
 
-### Start mode
+# Start mode
 RMG offers several starting modes controlled by the start_mode input option. A full list of the available options may be found at the [Input File Options Page](https://github.com/RMGDFT/rmgdft/wiki/Input-File-Options) and can also be viewed from the command line using the --help option.
 
 * **Random Start** - initial wavefunctions are set to random values. While useful in some situations an LCAO Start is usually a better choice.
@@ -30,13 +32,13 @@ RMG offers several starting modes controlled by the start_mode input option. A f
 
 
 
-### Calculation modes
+# Calculation modes
 
 * **Quench Electrons** - electron density and potentials are optimized variationally.
 * **Relax Structures** - atomic structure is relaxed.
 * **Band Structure Only** - band structures are calculated with fixed charge density and potentals. set kpoint_mesh="-1 1 1" and use the k point in the list of token kpoints="kx ky kz weight".
 
-### Output files
+# Output files
 
 If the PLPLOT library is installed then image files in png format are created as well as the data files. The files are prefixed by the input file name so if that is in.c60 then.
 
