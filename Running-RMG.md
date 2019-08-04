@@ -33,12 +33,13 @@ RMG offers several starting modes controlled by the start_mode input option. A f
 
 
 # Calculation modes
-
+Additional information about calculation modes can be found at the [Input File Options Page](https://github.com/RMGDFT/rmgdft/wiki/Input-File-Options).
 * **Quench Electrons** - electron density and potentials are optimized variationally.
 * **Relax Structures** - atomic structure is relaxed.
 * **Band Structure Only** - band structures are calculated with fixed charge density and potentals. set kpoint_mesh="-1 1 1" and use the k point in the list of token kpoints="kx ky kz weight".
+* **Constant Volume And Energy** - Molecular dynamics simulation with volume and energy held constant.
 
-# Output files
+# Human readable output files
 
 If the PLPLOT library is installed then image files in png format are created as well as the data files. The files are prefixed by the input file name so if that is in.c60 then.
 
@@ -56,3 +57,6 @@ If the PLPLOT library is installed then image files in png format are created as
 The **rmsdv.png** file is updated dynamically during the run and can be monitored with an image viewer that refreshes automatically to watch the progress of the run. On a machine with ImageMagick installed the appropriate command would be.
 
 **display -update 1 in.c60.rmsdv.png**
+
+# Binary output (restart files)
+RMG can generate binary output files suitable for restarts and interfacing with other codes in a variety of different formats. By default restarts and checkpoints are written in a parallel format where each MPI process writes it's own restart file. This is the fastest option but restart runs have to use the same number of MPI procs as the original run. A serial restart format is also available in which case RMG restarts can run using a different number of MPI procs than the original run as long as the number satisfies all other requirements for the run (e.g. for any given problem size there is an upper limit on the number of tasks that can be used).
