@@ -36,6 +36,14 @@ or if you have used -DRMG_GPU_ENABLED=1<BR><BR>
 `make -jN rmg-gpu`<BR><BR>
 where N is the number of CPU cores to use in a parallel build.
 
+### Debug builds
+To generate a debug build edit the main CMakeList.txt file in the root directory of the distribution and change<BR><BR>
+` set(CMAKE_BUILD_TYPE Release)`<BR>
+`#set(CMAKE_BUILD_TYPE Debug)`<BR>
+to<BR>
+`#set(CMAKE_BUILD_TYPE Release)`<BR>
+`set(CMAKE_BUILD_TYPE Debug)`<BR>
+
 ### Troubleshooting
 If your platform supports modules you may not have the correct set of modules loaded. Try the command `module avail` to see if your system supports modules and what is available.
 If you run into problems you can ask for help at the [issue tracker.](https://github.com/RMGDFT/rmgdft/issues?q=is%3Aopen+is%3Aissue+label%3A%22Build+instructions%22)<BR>
