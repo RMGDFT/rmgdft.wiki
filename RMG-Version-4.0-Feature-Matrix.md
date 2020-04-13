@@ -16,5 +16,5 @@ RMG Version 4.0 is a major update. As it approaches release this feature matrix 
 |Spin orbit with NCPP|Yes including forces. Stress in progress.|
 |DFT+U with USPP|No.|
 |DFT+U with NCPP|Yes.|
-|Exact exchange/hybrid functionals|Yes. Currently limited to GAUPBE at gamma. K-points and additional functionals in progress.|
+|Exact exchange/hybrid functionals|Yes. Includes gamma and kpoint implementations. Supports GAUPBE, HSE0 and PBE0.|
 
