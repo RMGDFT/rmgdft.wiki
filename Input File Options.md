@@ -29,7 +29,7 @@
 
 <pre>
     <b>Key name:</b>     a_length
-    <b>Required:</b>     yes
+    <b>Required:</b>     no
     <b>Key type:</b>     double
     <b>Min value:</b>    0.000000e+00
     <b>Max value:</b>    unlimited
@@ -37,7 +37,7 @@
     <b>Description:</b>  First lattice constant. 
 
     <b>Key name:</b>     b_length
-    <b>Required:</b>     yes
+    <b>Required:</b>     no
     <b>Key type:</b>     double
     <b>Min value:</b>    0.000000e+00
     <b>Max value:</b>    unlimited
@@ -45,7 +45,7 @@
     <b>Description:</b>  Second lattice constant. 
 
     <b>Key name:</b>     c_length
-    <b>Required:</b>     yes
+    <b>Required:</b>     no
     <b>Key type:</b>     double
     <b>Min value:</b>    0.000000e+00
     <b>Max value:</b>    unlimited
@@ -56,11 +56,25 @@
     <b>Required:</b>     no
     <b>Key type:</b>     string
     <b>Default:</b>      "Quench Electrons"
-    <b>Allowed:</b>      "TDDFT" "NEB Relax" "Band Structure Only" "Plot" "Constant 
-                  Pressure And Energy" "Psi Plot" "Constant Temperature And Energy" 
-                  "Constant Volume And Energy" "Dimer Relax" "Relax Structure" 
-                  "Quench Electrons" 
+    <b>Allowed:</b>      "Exx Only" "NEB Relax" "Band Structure Only" "Psi Plot" "Plot" 
+                  "Constant Pressure And Energy" "TDDFT" "Dimer Relax" "Constant 
+                  Temperature And Energy" "Constant Volume And Energy" "Relax 
+                  Structure" "Quench Electrons" 
     <b>Description:</b>  Type of calculation to perform. 
+
+    <b>Key name:</b>     coalesce_factor
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Min value:</b>    1
+    <b>Max value:</b>    16
+    <b>Default:</b>      4
+    <b>Description:</b>  Grid coalescing factor. 
+
+    <b>Key name:</b>     coalesce_states
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "false"
+    <b>Description:</b>  Flag indicating whether or not to coalesce states. 
 
     <b>Key name:</b>     compressed_infile
     <b>Required:</b>     no
@@ -100,6 +114,29 @@
     <b>Description:</b>  Units to be used when writing energy values to the output file. 
                   Hartrees or Rydbergs are available. 
 
+    <b>Key name:</b>     exx_convergence_criterion
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    1.000000e-12
+    <b>Max value:</b>    1.000000e-06
+    <b>Default:</b>      1.000000e-09
+    <b>Description:</b>  Convergence criterion for the EXX delta from step to step where we 
+                  assume EXX consistency has been achieved. 
+
+    <b>Key name:</b>     exx_integrals_filepath
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      "ExxIntegrals"
+    <b>Allowed:</b>      
+    <b>Description:</b>  File/path for exact exchange integrals. 
+
+    <b>Key name:</b>     exx_mode
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      "Distributed fft"
+    <b>Allowed:</b>      "Local fft" "Distributed fft" 
+    <b>Description:</b>  FFT mode for exact exchange computations. 
+
     <b>Key name:</b>     input_tddft_file
     <b>Required:</b>     no
     <b>Key type:</b>     string
@@ -120,9 +157,27 @@
     <b>Required:</b>     no
     <b>Key type:</b>     string
     <b>Default:</b>      "FFT"
-    <b>Allowed:</b>      "FFT" "prolong" "B-spline" "Cubic Polynomial" 
+    <b>Allowed:</b>      "FFT" "prolong" "Cubic Polynomial" 
     <b>Description:</b>  Interpolation method for transferring data between the potential 
                   grid and the wavefunction grid. Mostly for diagnostic purposes. 
+
+    <b>Key name:</b>     max_exx_steps
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Min value:</b>    1
+    <b>Max value:</b>    2147483647
+    <b>Default:</b>      100
+    <b>Description:</b>  Maximum number of self consistent steps to perform with hybrid 
+                  functionals. 
+
+    <b>Key name:</b>     max_scf_steps
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Min value:</b>    0
+    <b>Max value:</b>    2147483647
+    <b>Default:</b>      500
+    <b>Description:</b>  Maximum number of self consistent steps to perform. Inner loop for 
+                  hybrid functionals. 
 
     <b>Key name:</b>     nvme_orbitals
     <b>Required:</b>     no
@@ -220,6 +275,75 @@
                   Start" 
     <b>Description:</b>  Type of run. 
 
+    <b>Key name:</b>     stress_convergence_criterion
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    0.000000e+00
+    <b>Max value:</b>    50.000000
+    <b>Default:</b>      0.500000
+    <b>Description:</b>  The stress criteria 
+
+    <b>Key name:</b>     vdw_corr
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      "None"
+    <b>Allowed:</b>      "DFT-D3" "DFT-D2" "Grimme-D2" "None" 
+    <b>Description:</b>  Type of vdw correction 
+
+    <b>Key name:</b>     vdwdf_kernel_filepath
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      "vdW_kernel_table"
+    <b>Allowed:</b>      
+    <b>Description:</b>  File/path for vdW_kernel_table data. 
+
+    <b>Key name:</b>     vexx_fft_threshold
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    1.000000e-14
+    <b>Max value:</b>    0.100000
+    <b>Default:</b>      1.000000e-14
+    <b>Description:</b>  The value for the EXX delta where we switch from single to double 
+                  precision ffts. Single precision ffts are generally accurate 
+                  enough. 
+
+    <b>Key name:</b>     write_data_period
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Min value:</b>    5
+    <b>Max value:</b>    50
+    <b>Default:</b>      5
+    <b>Description:</b>  How often to write checkpoint files during the initial quench in 
+                  units of SCF steps. During structural relaxations of molecular 
+                  dynamics checkpoints are written each ionic step. 
+
+    <b>Key name:</b>     write_eigvals_period
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Min value:</b>    1
+    <b>Max value:</b>    100
+    <b>Default:</b>      5
+    <b>Description:</b>  How often to output eigenvalues in units of scf steps. 
+
+    <b>Key name:</b>     write_pseudopotential_plots
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "false"
+    <b>Description:</b>  Flag to indicate whether or not to write pseudopotential plots. 
+
+    <b>Key name:</b>     write_qmcpack_restart
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "false"
+    <b>Description:</b>  If true then a QMCPACK restart file is written as well as a serial 
+                  restart file. 
+
+    <b>Key name:</b>     write_qmcpack_restart_localized
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "false"
+    <b>Description:</b>  If true then a QMCPACK restart file for localized orbitals 
+
     <b>Key name:</b>     write_serial_restart
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
@@ -230,7 +354,7 @@
                   be used with a different processor topology 
 
 </pre>
-## Kohn-Sham solver options:
+## Kohn-Sham solver options:</b>
 
 <pre>
     <b>Key name:</b>     davidson_max_steps
@@ -275,8 +399,8 @@
     <b>Key name:</b>     kohn_sham_fd_order
     <b>Required:</b>     no
     <b>Key type:</b>     integer
-    <b>Min value:</b>    4
-    <b>Max value:</b>    12
+    <b>Min value:</b>    6
+    <b>Max value:</b>    10
     <b>Default:</b>      8
     <b>Description:</b>  RMG uses finite differencing to represent the kinetic energy 
                   operator and the accuracy of the representation is controllable by 
@@ -358,7 +482,7 @@
                   with the ratio set by this parameter. 
 
 </pre>
-## Orbital occupation options:
+## Orbital occupation options:</b>
 
 <pre>
     <b>Key name:</b>     MP_order
@@ -434,7 +558,7 @@
                   number of occupied orbitals generally works well. 
 
 </pre>
-## Charge density mixing options:
+## Charge density mixing options:</b>
 
 <pre>
     <b>Key name:</b>     charge_broyden_order
@@ -498,21 +622,6 @@
     <b>Default:</b>      0.500000
     <b>Description:</b>  
 
-    <b>Key name:</b>     charge_pulay_special_metrics
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Default:</b>      "false"
-    <b>Description:</b>  Flag to test whether or not the modified metrics should be used in 
-                  Pulay mixing. 
-
-    <b>Key name:</b>     charge_pulay_special_metrics_weight
-    <b>Required:</b>     no
-    <b>Key type:</b>     double
-    <b>Min value:</b>    -unlimited
-    <b>Max value:</b>    unlimited
-    <b>Default:</b>      100.000000
-    <b>Description:</b>  
-
     <b>Key name:</b>     potential_acceleration_constant_step
     <b>Required:</b>     no
     <b>Key type:</b>     double
@@ -531,7 +640,7 @@
                   steps with davidson usually uses the multigrid solver. 
 
 </pre>
-## Relaxation/Molecular dynamics options:
+## Relaxation/Molecular dynamics options:</b>
 
 <pre>
     <b>Key name:</b>     dynamic_time_counter
@@ -586,11 +695,19 @@
     <b>Description:</b>  Maximum ionic time step to use for molecular dynamics or 
                   structural optimizations. 
 
+    <b>Key name:</b>     max_md_steps
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Min value:</b>    0
+    <b>Max value:</b>    2147483647
+    <b>Default:</b>      100
+    <b>Description:</b>  Maximum number of molecular dynamics steps to perform. 
+
     <b>Key name:</b>     md_integration_order
     <b>Required:</b>     no
     <b>Key type:</b>     string
     <b>Default:</b>      "5th Beeman-Velocity Verlet"
-    <b>Allowed:</b>      "5th Beeman-Velocity Verlet" "3rd Beeman-Velocity Verlet" "2nd 
+    <b>Allowed:</b>      "3rd Beeman-Velocity Verlet" "5th Beeman-Velocity Verlet" "2nd 
                   Velocity Verlet" 
     <b>Description:</b>  Integration order for molecular dynamics. 
 
@@ -664,8 +781,16 @@
     <b>Allowed:</b>      "LBFGS" "MD Min" "Quick Min" "FIRE" "Fast Relax" 
     <b>Description:</b>  Type of relaxation method to use for structural optimizations. 
 
+    <b>Key name:</b>     tddft_time_step
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    0.000000e+00
+    <b>Max value:</b>    unlimited
+    <b>Default:</b>      0.200000
+    <b>Description:</b>  TDDFT time step for use in TDDFT mode 
+
 </pre>
-## Diagonalization options:
+## Diagonalization options:</b>
 
 <pre>
     <b>Key name:</b>     extra_random_lcao_states
@@ -693,7 +818,7 @@
     <b>Required:</b>     no
     <b>Key type:</b>     integer
     <b>Min value:</b>    0
-    <b>Max value:</b>    10
+    <b>Max value:</b>    20
     <b>Default:</b>      2
     <b>Description:</b>  Number of folded spectrum iterations to perform. 
 
@@ -740,7 +865,7 @@
     <b>Description:</b>  Driver type used for subspace diagonalization of the eigenvectors. 
 
 </pre>
-## Performance related options:
+## Performance related options:</b>
 
 <pre>
     <b>Key name:</b>     mpi_queue_mode
@@ -792,7 +917,34 @@
     <b>Description:</b>  Use internal numa setup if available. 
 
 </pre>
-## Miscellaneous options:
+## LDA+U options:</b>
+
+<pre>
+    <b>Key name:</b>     Hubbard_U
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      ""
+    <b>Allowed:</b>      
+    <b>Description:</b>  Hubbard U parameter for each atomic species using the format 
+                  Hubbard_U="Ni 6.5" 
+
+    <b>Key name:</b>     ldaU_mode
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      "None"
+    <b>Allowed:</b>      "Simple" "None" 
+    <b>Description:</b>  Type of lda+u implementation. 
+
+    <b>Key name:</b>     ldaU_radius
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    1.000000
+    <b>Max value:</b>    12.000000
+    <b>Default:</b>      9.000000
+    <b>Description:</b>  Max radius of atomic orbitals to be used in LDA+U projectors. 
+
+</pre>
+## Miscellaneous options:</b>
 
 <pre>
     <b>Key name:</b>     E_POINTS
@@ -819,13 +971,6 @@
     <b>Default:</b>      -6.000000
     <b>Description:</b>  
 
-    <b>Key name:</b>     Hubbard_U
-    <b>Required:</b>     no
-    <b>Key type:</b>     string
-    <b>Default:</b>      ""
-    <b>Allowed:</b>      
-    <b>Description:</b>  Hubbard U parameter. 
-
     <b>Key name:</b>     alt_laplacian
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
@@ -848,22 +993,6 @@
     <b>Allowed:</b>      "delocalized" "localized" 
     <b>Description:</b>  Atomic Orbital Type. Choices are localized and delocalized. 
 
-    <b>Key name:</b>     b_spline_order
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer
-    <b>Min value:</b>    0
-    <b>Max value:</b>    7
-    <b>Default:</b>      5
-    <b>Description:</b>  Order of interpolation to use if b-spline is the selected method. 
-
-    <b>Key name:</b>     b_spline_trade_order
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer
-    <b>Min value:</b>    3
-    <b>Max value:</b>    3
-    <b>Default:</b>      3
-    <b>Description:</b>  
-
     <b>Key name:</b>     boundary_condition_type
     <b>Required:</b>     no
     <b>Key type:</b>     string
@@ -875,8 +1004,22 @@
     <b>Required:</b>     no
     <b>Key type:</b>     string
     <b>Default:</b>      "Orthorhombic Primitive"
-    <b>Allowed:</b>      "Orthorhombic Primitive" "Hexagonal Primitive" "Cubic Primitive" 
+    <b>Allowed:</b>      "Tetragonal Primitive" "Hexagonal Primitive" "Cubic Body Centered" 
+                  "Cubic Face Centered" "Cubic Primitive" "Orthorhombic Primitive" 
+                  "None" 
     <b>Description:</b>  Bravais Lattice Type. 
+
+    <b>Key name:</b>     cell_movable
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer array
+    <b>Default:</b>      "0 0 0 0 0 0 0 0 0 "
+    <b>Description:</b>  9 numbers to control cell relaxation 
+
+    <b>Key name:</b>     cell_relax
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "false"
+    <b>Description:</b>  flag to control unit cell relaxation 
 
     <b>Key name:</b>     charge_analysis
     <b>Required:</b>     no
@@ -894,19 +1037,11 @@
     <b>Default:</b>      0
     <b>Description:</b>  How often to perform and write out charge analysis. 
 
-    <b>Key name:</b>     coalesce_factor
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer
-    <b>Min value:</b>    1
-    <b>Max value:</b>    8
-    <b>Default:</b>      4
-    <b>Description:</b>  Grid coalescing factor. 
-
-    <b>Key name:</b>     coalesce_states
+    <b>Key name:</b>     charge_pulay_Gspace
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
     <b>Default:</b>      "false"
-    <b>Description:</b>  Flag indicating whether or not to coalesce states. 
+    <b>Description:</b>  if set true, charge density mixing the residual in G space 
 
     <b>Key name:</b>     crds_units
     <b>Required:</b>     no
@@ -914,6 +1049,39 @@
     <b>Default:</b>      "Bohr"
     <b>Allowed:</b>      "Angstrom" "Bohr" 
     <b>Description:</b>  Units for the atomic coordinates. 
+
+    <b>Key name:</b>     cube_pot
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "false"
+    <b>Description:</b>  if set true, total potential is printed out in cube format 
+
+    <b>Key name:</b>     cube_rho
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "true"
+    <b>Description:</b>  if set true, charge density is printed out in cube format 
+
+    <b>Key name:</b>     cube_states_list
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      ""
+    <b>Allowed:</b>      
+    <b>Description:</b>  plot the states listed here 
+
+    <b>Key name:</b>     cube_vh
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "false"
+    <b>Description:</b>  if set true, hatree potential is printed out in cube format 
+
+    <b>Key name:</b>     dftd3_version
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Min value:</b>    2
+    <b>Max value:</b>    6
+    <b>Default:</b>      3
+    <b>Description:</b>  Grimme's DFT-D3 versions, 
 
     <b>Key name:</b>     dipole_correction
     <b>Required:</b>     no
@@ -926,14 +1094,6 @@
     <b>Key type:</b>     boolean
     <b>Default:</b>      "false"
     <b>Description:</b>  Turns on calculation of dipole moment for the entire cell. 
-
-    <b>Key name:</b>     discretization_type
-    <b>Required:</b>     no
-    <b>Key type:</b>     string
-    <b>Default:</b>      "Central"
-    <b>Allowed:</b>      "Central" "Mehrstellen" 
-    <b>Description:</b>  Type of discretization to use for the Kohn-Sham equations. 
-                  Mehrstellen or Central types are implemented. 
 
     <b>Key name:</b>     ecutrho
     <b>Required:</b>     no
@@ -994,6 +1154,22 @@
                   were generated with and the default value of AUTO_XC means that 
                   the type specified in the pseudopotial is what RMG will use. That 
                   can be overridden by specifying a value here. 
+
+    <b>Key name:</b>     exx_int_flag
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "false"
+    <b>Description:</b>  if set true, calculate the exact exchange integrals 
+
+    <b>Key name:</b>     fast_density
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "true"
+    <b>Description:</b>  Use a faster but less accurate method to generate the charge 
+                  density from the electronic wavefunctions. As the cutoff 
+                  (grid-density) increases this method improves in accuracy. This 
+                  option should be set to false if you receive warnings about 
+                  negative charge densities after interpolation. 
 
     <b>Key name:</b>     fd_allocation_limit
     <b>Required:</b>     no
@@ -1087,6 +1263,13 @@
     <b>Default:</b>      100000.000000
     <b>Description:</b>  Ratio between target RMS for get_vh and RMS total potential. 
 
+    <b>Key name:</b>     kohn_sham_ke_fft
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "false"
+    <b>Description:</b>  Special purpose flag which will force use of an FFT for the 
+                  kinetic energy operator. 
+
     <b>Key name:</b>     kpoint_distribution
     <b>Required:</b>     no
     <b>Key type:</b>     integer
@@ -1119,27 +1302,25 @@
     <b>Default:</b>      "false"
     <b>Description:</b>  if set to true, we use LaplacianCoeff.cpp to generate coeff 
 
+    <b>Key name:</b>     lattice_units
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      "Bohr"
+    <b>Allowed:</b>      "Alat" "Angstrom" "Bohr" 
+    <b>Description:</b>  Units for the lattice vectors 
+
+    <b>Key name:</b>     lattice_vector
+    <b>Required:</b>     no
+    <b>Key type:</b>     double array
+    <b>Default:</b>      "Not done yet"
+    <b>Description:</b>  Lattice vectors, a0, a1, a2 
+
     <b>Key name:</b>     lcao_use_empty_orbitals
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
     <b>Default:</b>      "false"
     <b>Description:</b>  Some pseudopotentials contain unbound atomic orbitals and this 
                   flag indicates whether or not they should be used for LCAO starts. 
-
-    <b>Key name:</b>     ldaU_mode
-    <b>Required:</b>     no
-    <b>Key type:</b>     string
-    <b>Default:</b>      "None"
-    <b>Allowed:</b>      "Simple" "None" 
-    <b>Description:</b>  Type of lda+u implementation. 
-
-    <b>Key name:</b>     ldaU_radius
-    <b>Required:</b>     no
-    <b>Key type:</b>     double
-    <b>Min value:</b>    1.000000
-    <b>Max value:</b>    12.000000
-    <b>Default:</b>      9.000000
-    <b>Description:</b>  Max radius of atomic orbitals to be used in LDA+U projectors. 
 
     <b>Key name:</b>     localize_localpp
     <b>Required:</b>     no
@@ -1163,14 +1344,6 @@
                   delocalized projectors so it is better to set localize_projectors 
                   to false. 
 
-    <b>Key name:</b>     max_md_steps
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer
-    <b>Min value:</b>    0
-    <b>Max value:</b>    2147483647
-    <b>Default:</b>      100
-    <b>Description:</b>  Maximum number of molecular dynamics steps to perform. 
-
     <b>Key name:</b>     max_nlradius
     <b>Required:</b>     no
     <b>Key type:</b>     double
@@ -1186,22 +1359,6 @@
     <b>Max value:</b>    10000.000000
     <b>Default:</b>      10000.000000
     <b>Description:</b>  maximum radius for qfunc in ultra-pseudopotential 
-
-    <b>Key name:</b>     max_rmg_steps
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer
-    <b>Min value:</b>    0
-    <b>Max value:</b>    1000
-    <b>Default:</b>      1
-    <b>Description:</b>  Number of rmg "restart like" (NEB/exchange/ARTs) steps to perform 
-
-    <b>Key name:</b>     max_scf_steps
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer
-    <b>Min value:</b>    0
-    <b>Max value:</b>    2147483647
-    <b>Default:</b>      500
-    <b>Description:</b>  Maximum number of self consistent steps to perform. 
 
     <b>Key name:</b>     md_steps_offset
     <b>Required:</b>     no
@@ -1227,21 +1384,19 @@
     <b>Default:</b>      2.000000
     <b>Description:</b>  minimum radius for qfunc in ultra-pseudopotential 
 
-    <b>Key name:</b>     neb_spring_constant
-    <b>Required:</b>     no
-    <b>Key type:</b>     double
-    <b>Min value:</b>    0.050000
-    <b>Max value:</b>    3.000000
-    <b>Default:</b>      0.500000
-    <b>Description:</b>  
-
     <b>Key name:</b>     non_local_block_size
     <b>Required:</b>     no
     <b>Key type:</b>     integer
     <b>Min value:</b>    64
-    <b>Max value:</b>    16384
+    <b>Max value:</b>    40000
     <b>Default:</b>      512
     <b>Description:</b>  Block size to use when applying the non-local and S operators. 
+
+    <b>Key name:</b>     noncollinear
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "false"
+    <b>Description:</b>  if set true, calculate noncollinear 
 
     <b>Key name:</b>     output_rho_xsf
     <b>Required:</b>     no
@@ -1397,12 +1552,11 @@
     <b>Default:</b>      0
     <b>Description:</b>  
 
-    <b>Key name:</b>     sort_wavefunctions
+    <b>Key name:</b>     spinorbit
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
     <b>Default:</b>      "false"
-    <b>Description:</b>  Sort wavefunctions by eigenvalue. Not needed if using subspace 
-                  diagonalization. 
+    <b>Description:</b>  if set true, calculate with spinorbit coupling 
 
     <b>Key name:</b>     sqrt_interpolation
     <b>Required:</b>     no
@@ -1419,6 +1573,12 @@
     <b>Default:</b>      64
     <b>Description:</b>  state_block used in nlforce. 
 
+    <b>Key name:</b>     stress
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "false"
+    <b>Description:</b>  flag to control stress cacluation 
+
     <b>Key name:</b>     system_charge
     <b>Required:</b>     no
     <b>Key type:</b>     double
@@ -1426,7 +1586,28 @@
     <b>Max value:</b>    unlimited
     <b>Default:</b>      0.000000e+00
     <b>Description:</b>  Number of excess holes in the system (useful for doped systems). 
-                  Example: 2 means system is missing two electrons 
+                  Example:</b> 2 means system is missing two electrons 
+
+    <b>Key name:</b>     tddft_mode
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      "electric field"
+    <b>Allowed:</b>      "point charge" "electric field" 
+    <b>Description:</b>  TDDFT mode 
+
+    <b>Key name:</b>     tddft_qgau
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    0.000000e+00
+    <b>Max value:</b>    unlimited
+    <b>Default:</b>      1.000000
+    <b>Description:</b>  Gaussian parameter for point charge to Gaussian charge 
+
+    <b>Key name:</b>     tddft_qpos
+    <b>Required:</b>     no
+    <b>Key type:</b>     double array
+    <b>Default:</b>      "Not done yet"
+    <b>Description:</b>  cartesian coordinate of the point charge for tddft 
 
     <b>Key name:</b>     tddft_steps
     <b>Required:</b>     no
@@ -1460,7 +1641,7 @@
     <b>Key name:</b>     use_symmetry
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
-    <b>Default:</b>      "false"
+    <b>Default:</b>      "true"
     <b>Description:</b>  For non-gamma point, always true, for gamma point, optional 
 
     <b>Key name:</b>     vdwdf_grid_type
@@ -1499,23 +1680,12 @@
     <b>Description:</b>  Three-D (x,y,z) dimensions of the grid the wavefunctions are 
                   defined on. 
 
-    <b>Key name:</b>     write_data_period
+    <b>Key name:</b>     write_orbital_overlaps
     <b>Required:</b>     no
-    <b>Key type:</b>     integer
-    <b>Min value:</b>    5
-    <b>Max value:</b>    50
-    <b>Default:</b>      5
-    <b>Description:</b>  How often to write checkpoint files during the initial quench in 
-                  units of SCF steps. During structural relaxations of molecular 
-                  dynamics checkpoints are written each ionic step. 
-
-    <b>Key name:</b>     write_eigvals_period
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer
-    <b>Min value:</b>    1
-    <b>Max value:</b>    100
-    <b>Default:</b>      5
-    <b>Description:</b>  How often to output eigenvalues in units of scf steps. 
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "false"
+    <b>Description:</b>  If true the orbital overlap matrix from successive MD steps is 
+                  written. 
 
     <b>Key name:</b>     write_pdos
     <b>Required:</b>     no
@@ -1523,16 +1693,30 @@
     <b>Default:</b>      "false"
     <b>Description:</b>  Flag to write partial density of states. 
 
-    <b>Key name:</b>     write_pseudopotential_plots
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Default:</b>      "false"
-    <b>Description:</b>  Flag to indicate whether or not to write pseudopotential plots. 
-
     <b>Key name:</b>     z_average_output_mode
     <b>Required:</b>     no
     <b>Key type:</b>     string
     <b>Default:</b>      "None"
-    <b>Allowed:</b>      "potential and charge density" "wave functions" "None" 
+    <b>Allowed:</b>      "wave functions" "potential and charge density" "None" 
     <b>Description:</b>  z_average_output_mode. 
+
+
+
+    <b>Key name:</b>     test_energy
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    -1000000000.000000
+    <b>Max value:</b>    1000000000.000000
+    <b>Default:</b>      nan
+    <b>Description:</b>  Expected final energy for testing. 
+
+    <b>Key name:</b>     test_energy_tolerance
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    1.000000e-08
+    <b>Max value:</b>    1.000000e-04
+    <b>Default:</b>      1.000000e-07
+    <b>Description:</b>  Test final energy tolerance. 
+
+</pre>
 
