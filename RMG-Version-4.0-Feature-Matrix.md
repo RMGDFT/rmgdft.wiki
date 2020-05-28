@@ -5,7 +5,7 @@ RMG Version 4.0 is a major update. As it approaches release this feature matrix 
 |Ultrasoft pseudopotentials (USPP)|Yes using UPF2 format.|
 |Norm conserving pseudopotentials (NCPP)|Yes using UPF2 format.|
 |GPU accelerators|Nvidia hardware supported. AMD hardware in progress.|
-|Crystal lattice types|Simple Cubic, Simple Orthorhombic and Hexagonal have fully optimized support. FCC and BCC have partial support with fully optimized support in progress.
+|Crystal lattice types|Simple Cubic, Simple Orthorhombic, FCC, BCC and Hexagonal have fully optimized support. Other lattice types are in progress.
 |Structure optimization|Yes.|
 |Molecular dynamics|Yes including both Constant Volume and Energy and Constant Temperature and Energy.|
 |Van der Waals using vdwDF|Yes including forces. Stress in progress.|
