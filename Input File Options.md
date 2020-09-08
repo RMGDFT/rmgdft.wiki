@@ -1,4 +1,13 @@
 
+ using default path and input
+               * * * * * * * * * *
+               *    R   M   G    *
+               * * * * * * * * * *
+
+ -- A Real Space Multigrid Electronic structure code --
+ --      More information at www.rmgdft.org          --
+
+
     The RMG input file consists of a set of key-value pairs of the form.
     
         name = "scalar"
@@ -123,10 +132,18 @@
     <b>Description:</b>  Convergence criterion for the EXX delta from step to step where we 
                   assume EXX consistency has been achieved. 
 
+    <b>Key name:</b>     exx_fraction
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    -1.000000
+    <b>Max value:</b>    1.000000
+    <b>Default:</b>      -1.000000
+    <b>Description:</b>  when hybrid functional is used, the fraction of Exx 
+
     <b>Key name:</b>     exx_integrals_filepath
     <b>Required:</b>     no
     <b>Key type:</b>     string
-    <b>Default:</b>      "ExxIntegrals"
+    <b>Default:</b>      "afqmc_rmg"
     <b>Allowed:</b>      
     <b>Description:</b>  File/path for exact exchange integrals. 
 
@@ -136,6 +153,13 @@
     <b>Default:</b>      "Distributed fft"
     <b>Allowed:</b>      "Local fft" "Distributed fft" 
     <b>Description:</b>  FFT mode for exact exchange computations. 
+
+    <b>Key name:</b>     exxdiv_treatment
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      "gygi-baldereschi"
+    <b>Allowed:</b>      "none" "gygi-baldereschi" 
+    <b>Description:</b>  Exact exchange method for handling exx divergence at G=0. 
 
     <b>Key name:</b>     input_tddft_file
     <b>Required:</b>     no
@@ -250,6 +274,13 @@
     <b>Allowed:</b>      
     <b>Description:</b>  Directory where pseudopotentials are stored. 
 
+    <b>Key name:</b>     qfunction_filepath
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      "Qfunctions/"
+    <b>Allowed:</b>      
+    <b>Description:</b>  File/path for runtime disk storage of qfunctions. 
+
     <b>Key name:</b>     read_serial_restart
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
@@ -283,6 +314,12 @@
     <b>Default:</b>      0.500000
     <b>Description:</b>  The stress criteria 
 
+    <b>Key name:</b>     time_reversal
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "true"
+    <b>Description:</b>  if false, no k -> -k symmetry 
+
     <b>Key name:</b>     vdw_corr
     <b>Required:</b>     no
     <b>Key type:</b>     string
@@ -306,6 +343,21 @@
     <b>Description:</b>  The value for the EXX delta where we switch from single to double 
                   precision ffts. Single precision ffts are generally accurate 
                   enough. 
+
+    <b>Key name:</b>     wannier90
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "false"
+    <b>Description:</b>  set up informations for wannier90 interface 
+
+    <b>Key name:</b>     wannier90_scdm_mu
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    -unlimited
+    <b>Max value:</b>    unlimited
+    <b>Default:</b>      0.000000e+00
+    <b>Description:</b>  when wannier90 is used to build wannier functions, the energy 
+                  window parameter 
 
     <b>Key name:</b>     write_data_period
     <b>Required:</b>     no
@@ -354,7 +406,7 @@
                   be used with a different processor topology 
 
 </pre>
-## Kohn-Sham solver options:</b>
+## Kohn-Sham solver options:
 
 <pre>
     <b>Key name:</b>     davidson_max_steps
@@ -482,7 +534,7 @@
                   with the ratio set by this parameter. 
 
 </pre>
-## Orbital occupation options:</b>
+## Orbital occupation options:
 
 <pre>
     <b>Key name:</b>     MP_order
@@ -492,6 +544,21 @@
     <b>Max value:</b>    5
     <b>Default:</b>      2
     <b>Description:</b>  order of Methefessel Paxton occupation. 
+
+    <b>Key name:</b>     dos_broading
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    0.000000e+00
+    <b>Max value:</b>    1.000000
+    <b>Default:</b>      0.100000
+    <b>Description:</b>  For DOS with Gaussian broading method 
+
+    <b>Key name:</b>     dos_method
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      "tetrahedra"
+    <b>Allowed:</b>      "Gaussian" "tetrahedra" 
+    <b>Description:</b>  tetrahedra or gauss smearing method for DOS calculation 
 
     <b>Key name:</b>     occupation_electron_temperature_eV
     <b>Required:</b>     no
@@ -558,7 +625,7 @@
                   number of occupied orbitals generally works well. 
 
 </pre>
-## Charge density mixing options:</b>
+## Charge density mixing options:
 
 <pre>
     <b>Key name:</b>     charge_broyden_order
@@ -640,7 +707,7 @@
                   steps with davidson usually uses the multigrid solver. 
 
 </pre>
-## Relaxation/Molecular dynamics options:</b>
+## Relaxation/Molecular dynamics options:
 
 <pre>
     <b>Key name:</b>     dynamic_time_counter
@@ -707,7 +774,7 @@
     <b>Required:</b>     no
     <b>Key type:</b>     string
     <b>Default:</b>      "5th Beeman-Velocity Verlet"
-    <b>Allowed:</b>      "3rd Beeman-Velocity Verlet" "5th Beeman-Velocity Verlet" "2nd 
+    <b>Allowed:</b>      "5th Beeman-Velocity Verlet" "3rd Beeman-Velocity Verlet" "2nd 
                   Velocity Verlet" 
     <b>Description:</b>  Integration order for molecular dynamics. 
 
@@ -790,7 +857,7 @@
     <b>Description:</b>  TDDFT time step for use in TDDFT mode 
 
 </pre>
-## Diagonalization options:</b>
+## Diagonalization options:
 
 <pre>
     <b>Key name:</b>     extra_random_lcao_states
@@ -865,7 +932,7 @@
     <b>Description:</b>  Driver type used for subspace diagonalization of the eigenvectors. 
 
 </pre>
-## Performance related options:</b>
+## Performance related options:
 
 <pre>
     <b>Key name:</b>     mpi_queue_mode
@@ -917,7 +984,7 @@
     <b>Description:</b>  Use internal numa setup if available. 
 
 </pre>
-## LDA+U options:</b>
+## LDA+U options:
 
 <pre>
     <b>Key name:</b>     Hubbard_U
@@ -944,7 +1011,7 @@
     <b>Description:</b>  Max radius of atomic orbitals to be used in LDA+U projectors. 
 
 </pre>
-## Miscellaneous options:</b>
+## Miscellaneous options:
 
 <pre>
     <b>Key name:</b>     E_POINTS
@@ -970,6 +1037,20 @@
     <b>Max value:</b>    100.000000
     <b>Default:</b>      -6.000000
     <b>Description:</b>  
+
+    <b>Key name:</b>     ExxCholMax
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Min value:</b>    1
+    <b>Max value:</b>    64
+    <b>Default:</b>      8
+    <b>Description:</b>  maximum number of Exx integral cholesky vectors 
+
+    <b>Key name:</b>     ExxIntCholosky
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "true"
+    <b>Description:</b>  if set true, Exx integrals are Cholesky factorized to 3-index 
 
     <b>Key name:</b>     alt_laplacian
     <b>Required:</b>     no
@@ -1004,9 +1085,9 @@
     <b>Required:</b>     no
     <b>Key type:</b>     string
     <b>Default:</b>      "Orthorhombic Primitive"
-    <b>Allowed:</b>      "Tetragonal Primitive" "Hexagonal Primitive" "Cubic Body Centered" 
-                  "Cubic Face Centered" "Cubic Primitive" "Orthorhombic Primitive" 
-                  "None" 
+    <b>Allowed:</b>      "Tetragonal Primitive" "Cubic Body Centered" "Orthorhombic 
+                  Primitive" "Cubic Face Centered" "Hexagonal Primitive" "Cubic 
+                  Primitive" "None" 
     <b>Description:</b>  Bravais Lattice Type. 
 
     <b>Key name:</b>     cell_movable
@@ -1143,13 +1224,14 @@
     <b>Required:</b>     no
     <b>Key type:</b>     string
     <b>Default:</b>      "AUTO_XC"
-    <b>Allowed:</b>      "vdw-df-c09" "sla+pw+pbe+vdw1" "VDW-DF" "vdw-df" "gaupbe" "B3LYP" 
-                  "hse" "mgga tb09" "AUTO_XC" "m06l" "VDW-DF-CX" "tpss" "ev93" 
-                  "optbk88" "sogga" "wc" "HSE" "HCTH" "hcth" "Q2D" "q2d" "PBESOL" 
-                  "tb09" "b86bpbe" "PW86PBE" "PBE0" "MGGA TB09" "pw86pbe" "REVPBE" 
-                  "pbe" "revpbe" "GGA PBE" "BLYP" "pbe0" "pbesol" "blyp" "PBE" "GGA 
-                  XP CP" "pw91" "GGA XB CP" "TB09" "optb86b" "olyp" "BP" "GGA BLYP" 
-                  "bp" "b3lyp" "LDA" "vdw-df-cx" "PW91" "PZ" "pz" 
+    <b>Allowed:</b>      "hartree-fock" "vdw-df-c09" "sla+pw+pbe+vdw1" "VDW-DF" "vdw-df" 
+                  "gaupbe" "B3LYP" "hse" "mgga tb09" "AUTO_XC" "m06l" "VDW-DF-CX" 
+                  "tpss" "ev93" "optbk88" "sogga" "wc" "HSE" "HCTH" "hcth" "Q2D" 
+                  "q2d" "PBESOL" "tb09" "b86bpbe" "PW86PBE" "PBE0" "MGGA TB09" 
+                  "pw86pbe" "REVPBE" "pbe" "revpbe" "GGA PBE" "BLYP" "pbe0" "pbesol" 
+                  "blyp" "PBE" "GGA XP CP" "pw91" "GGA XB CP" "TB09" "optb86b" 
+                  "olyp" "BP" "GGA BLYP" "bp" "b3lyp" "LDA" "vdw-df-cx" "PW91" "PZ" 
+                  "pz" 
     <b>Description:</b>  Most pseudopotentials specify the exchange correlation type they 
                   were generated with and the default value of AUTO_XC means that 
                   the type specified in the pseudopotial is what RMG will use. That 
@@ -1205,6 +1287,13 @@
                   depending on the requirements of a specific problem. A value of 0 
                   implies highest accuracy which is obtained by using FFTs in place 
                   of finite differencing. 
+
+    <b>Key name:</b>     frac_symmetry
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "true"
+    <b>Description:</b>  For supercell calculation, one can disable the fractional 
+                  translation symmetry 
 
     <b>Key name:</b>     freeze_occupied
     <b>Required:</b>     no
@@ -1306,7 +1395,7 @@
     <b>Required:</b>     no
     <b>Key type:</b>     string
     <b>Default:</b>      "Bohr"
-    <b>Allowed:</b>      "Alat" "Angstrom" "Bohr" 
+    <b>Allowed:</b>      "Angstrom" "Alat" "Bohr" 
     <b>Description:</b>  Units for the lattice vectors 
 
     <b>Key name:</b>     lattice_vector
@@ -1397,6 +1486,14 @@
     <b>Key type:</b>     boolean
     <b>Default:</b>      "false"
     <b>Description:</b>  if set true, calculate noncollinear 
+
+    <b>Key name:</b>     num_wanniers
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Min value:</b>    0
+    <b>Max value:</b>    2147483647
+    <b>Default:</b>      0
+    <b>Description:</b>  number of wannier functions to be used in wannier90 
 
     <b>Key name:</b>     output_rho_xsf
     <b>Required:</b>     no
@@ -1586,7 +1683,7 @@
     <b>Max value:</b>    unlimited
     <b>Default:</b>      0.000000e+00
     <b>Description:</b>  Number of excess holes in the system (useful for doped systems). 
-                  Example:</b> 2 means system is missing two electrons 
+                  Example: 2 means system is missing two electrons 
 
     <b>Key name:</b>     tddft_mode
     <b>Required:</b>     no
@@ -1673,6 +1770,23 @@
     <b>Default:</b>      1
     <b>Description:</b>  Minimum band index for diagonal Vxc matrix elements. 
 
+    <b>Key name:</b>     wannier90_scdm
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Min value:</b>    -2147483647
+    <b>Max value:</b>    2
+    <b>Default:</b>      0
+    <b>Description:</b>  use scdm method to set the trial wannier functions 
+
+    <b>Key name:</b>     wannier90_scdm_sigma
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    0.000000e+00
+    <b>Max value:</b>    unlimited
+    <b>Default:</b>      1.000000
+    <b>Description:</b>  when wannier90 is used to build wannier functions, the energy 
+                  window parameter 
+
     <b>Key name:</b>     wavefunction_grid
     <b>Required:</b>     no
     <b>Key type:</b>     integer array
@@ -1693,15 +1807,23 @@
     <b>Default:</b>      "false"
     <b>Description:</b>  Flag to write partial density of states. 
 
+    <b>Key name:</b>     x_gamma_extrapolation
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "true"
+    <b>Description:</b>  if set true, use exx extrapolation to gamma 
+
     <b>Key name:</b>     z_average_output_mode
     <b>Required:</b>     no
     <b>Key type:</b>     string
     <b>Default:</b>      "None"
-    <b>Allowed:</b>      "wave functions" "potential and charge density" "None" 
+    <b>Allowed:</b>      "potential and charge density" "wave functions" "None" 
     <b>Description:</b>  z_average_output_mode. 
 
+</pre>
+## Testing options:
 
-
+<pre>
     <b>Key name:</b>     test_energy
     <b>Required:</b>     no
     <b>Key type:</b>     double
@@ -1719,4 +1841,3 @@
     <b>Description:</b>  Test final energy tolerance. 
 
 </pre>
-
