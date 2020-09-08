@@ -1,8 +1,4 @@
 
- using default path and input
-               * * * * * * * * * *
-               *    R   M   G    *
-               * * * * * * * * * *
 
  -- A Real Space Multigrid Electronic structure code --
  --      More information at www.rmgdft.org          --
