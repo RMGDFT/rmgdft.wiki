@@ -44,6 +44,11 @@ to<BR>
 `#set(CMAKE_BUILD_TYPE Release)`<BR>
 `set(CMAKE_BUILD_TYPE Debug)`<BR>
 
+### Testing
+After you have built the rmg-cpu executable you can run system level tests by executing.<BR>
+`make test`<BR>
+In order to successfully complete all of the tests your machine should have at least 16 GBytes of RAM. The test script will try to use as many CPU cores as your test machine has up to a maximum of 24. On a 24 core Ryzen threadripper it takes around 8 minutes to complete all of the tests.
+ 
 ### Troubleshooting
 If your platform supports modules you may not have the correct set of modules loaded. Try the command `module avail` to see if your system supports modules and what is available.
 If you run into problems you can ask for help at the [issue tracker.](https://github.com/RMGDFT/rmgdft/issues?q=is%3Aopen+is%3Aissue+label%3A%22Build+instructions%22)<BR>
