@@ -1,8 +1,25 @@
 
-
  -- A Real Space Multigrid Electronic structure code --
  --      More information at www.rmgdft.org          --
 
+
+[\[Introduction \] ](#introduction)
+[\[Control options\] ](#control-options)
+[\[Cell parameter options\] ](#cell-parameter-options)
+[\[Pseudopotential related options\] ](#pseudopotential-related-options)
+[\[Exchange correlation options\] ](#exchange-correlation-options)
+[\[Orbital occupation options\] ](#orbital-occupation-options)
+[\[Charge density mixing options\] ](#charge-density-mixing-options)
+[\[Kohn Sham solver options\] ](#kohn-sham-solver-options)
+[\[Relaxation and Molecular dynamics options\] ](#relaxation-and-molecular-dynamics-options)
+[\[Diagonalization options\] ](#diagonalization-options)
+[\[Performance related options\] ](#performance-related-options)
+[\[LDAU options\] ](#ldau-options)
+[\[Miscellaneous options\] ](#miscellaneous-options)
+[\[Testing options\] ](#testing-options)
+
+
+## Introduction
 
     The RMG input file consists of a set of key-value pairs of the form.
     
@@ -30,7 +47,7 @@
         using a Vanderbilt ultrasoft pseudopotential"
 
 
-## Control options:
+## Control options
 
 <pre>
     <b>Key name:</b>     a_length
@@ -66,6 +83,12 @@
                   Temperature And Energy" "Constant Volume And Energy" "Relax 
                   Structure" "Quench Electrons" 
     <b>Description:</b>  Type of calculation to perform. 
+
+    <b>Key name:</b>     cell_relax
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "false"
+    <b>Description:</b>  flag to control unit cell relaxation 
 
     <b>Key name:</b>     coalesce_factor
     <b>Required:</b>     no
@@ -127,14 +150,6 @@
     <b>Default:</b>      1.000000e-09
     <b>Description:</b>  Convergence criterion for the EXX delta from step to step where we 
                   assume EXX consistency has been achieved. 
-
-    <b>Key name:</b>     exx_fraction
-    <b>Required:</b>     no
-    <b>Key type:</b>     double
-    <b>Min value:</b>    -1.000000
-    <b>Max value:</b>    1.000000
-    <b>Default:</b>      -1.000000
-    <b>Description:</b>  when hybrid functional is used, the fraction of Exx 
 
     <b>Key name:</b>     exx_integrals_filepath
     <b>Required:</b>     no
@@ -198,6 +213,12 @@
     <b>Default:</b>      500
     <b>Description:</b>  Maximum number of self consistent steps to perform. Inner loop for 
                   hybrid functionals. 
+
+    <b>Key name:</b>     noncollinear
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "false"
+    <b>Description:</b>  if set true, calculate noncollinear 
 
     <b>Key name:</b>     nvme_orbitals
     <b>Required:</b>     no
@@ -293,6 +314,12 @@
     <b>Description:</b>  The RMS value of the change in the total potential from step to 
                   step where we assume self consistency has been achieved. 
 
+    <b>Key name:</b>     spinorbit
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "false"
+    <b>Description:</b>  if set true, calculate with spinorbit coupling 
+
     <b>Key name:</b>     start_mode
     <b>Required:</b>     no
     <b>Key type:</b>     string
@@ -301,6 +328,12 @@
                   Start" "FIREBALL Start" "LCAO Start" "Restart From File" "Random 
                   Start" 
     <b>Description:</b>  Type of run. 
+
+    <b>Key name:</b>     stress
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "false"
+    <b>Description:</b>  flag to control stress cacluation 
 
     <b>Key name:</b>     stress_convergence_criterion
     <b>Required:</b>     no
@@ -402,7 +435,368 @@
                   be used with a different processor topology 
 
 </pre>
-## Kohn-Sham solver options:
+## Cell parameter options
+
+<pre>
+    <b>Key name:</b>     atomic_coordinate_type
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      "Absolute"
+    <b>Allowed:</b>      "Absolute" "Cell Relative" 
+    <b>Description:</b>  Flag indicated whether or not atomic coordinates are absolute or 
+                  cell relative. 
+
+    <b>Key name:</b>     bravais_lattice_type
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      "Orthorhombic Primitive"
+    <b>Allowed:</b>      "Tetragonal Primitive" "Cubic Body Centered" "Orthorhombic 
+                  Primitive" "Cubic Face Centered" "Hexagonal Primitive" "Cubic 
+                  Primitive" "None" 
+    <b>Description:</b>  Bravais Lattice Type. 
+
+    <b>Key name:</b>     cell_movable
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer array
+    <b>Default:</b>      "0 0 0 0 0 0 0 0 0 "
+    <b>Description:</b>  9 numbers to control cell relaxation 
+
+    <b>Key name:</b>     crds_units
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      "Bohr"
+    <b>Allowed:</b>      "Angstrom" "Bohr" 
+    <b>Description:</b>  Units for the atomic coordinates. 
+
+    <b>Key name:</b>     grid_spacing
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    0.000000e+00
+    <b>Max value:</b>    unlimited
+    <b>Default:</b>      0.350000
+    <b>Description:</b>  Approximate grid spacing (bohr). 
+
+    <b>Key name:</b>     lattice_units
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      "Bohr"
+    <b>Allowed:</b>      "Angstrom" "Alat" "Bohr" 
+    <b>Description:</b>  Units for the lattice vectors 
+
+    <b>Key name:</b>     lattice_vector
+    <b>Required:</b>     no
+    <b>Key type:</b>     double array
+    <b>Default:</b>      "Not done yet"
+    <b>Description:</b>  Lattice vectors, a0, a1, a2 
+
+    <b>Key name:</b>     potential_grid_refinement
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Min value:</b>    0
+    <b>Max value:</b>    4
+    <b>Default:</b>      0
+    <b>Description:</b>  Ratio of the potential grid density to the wavefunction grid 
+                  density. For example if the wavefunction grid is (72,72,72) and 
+                  potential_grid_refinement = "2" then the potential grid would be 
+                  (144,144,144). The default value is 2 but it may sometimes be 
+                  beneficial to adjust this. (For USPP the minimum value is also 2 
+                  and it cannot be set lower. NCPP can be set to 1). 
+
+    <b>Key name:</b>     processor_grid
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer array
+    <b>Default:</b>      "1 1 1 "
+    <b>Description:</b>  Three-D (x,y,z) layout of the MPI processes. 
+
+    <b>Key name:</b>     wavefunction_grid
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer array
+    <b>Default:</b>      "1 1 1 "
+    <b>Description:</b>  Three-D (x,y,z) dimensions of the grid the wavefunctions are 
+                  defined on. 
+
+</pre>
+## Pseudopotential related options
+
+<pre>
+    <b>Key name:</b>     atomic_orbital_type
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      "delocalized"
+    <b>Allowed:</b>      "delocalized" "localized" 
+    <b>Description:</b>  Atomic Orbital Type. Choices are localized and delocalized. 
+
+    <b>Key name:</b>     filter_dpot
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "false"
+    <b>Description:</b>  Flag indicating whether or not to filter density dependent 
+                  potentials. 
+
+    <b>Key name:</b>     filter_factor
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    0.060000
+    <b>Max value:</b>    1.000000
+    <b>Default:</b>      0.250000
+    <b>Description:</b>  Filtering factor. 
+
+    <b>Key name:</b>     localize_localpp
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "true"
+    <b>Description:</b>  The local potential associated with a particular ion also decays 
+                  rapidly in real-space with increasing r. As with beta projectors 
+                  truncating the real-space representation for large cells can lead 
+                  to significant computational savings with a small loss of accuracy 
+                  but it should be set to false for small cells. 
+
+    <b>Key name:</b>     localize_projectors
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "true"
+    <b>Description:</b>  The Beta function projectors for a particular ion decay rapidly in 
+                  real-space with increasing r. For large cells truncating the 
+                  real-space representation of the projector can lead to significant 
+                  computational savings with a small loss of accuracy. For smaller 
+                  cells the computational cost is the same for localized or 
+                  delocalized projectors so it is better to set localize_projectors 
+                  to false. 
+
+    <b>Key name:</b>     projector_expansion_factor
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    0.500000
+    <b>Max value:</b>    3.000000
+    <b>Default:</b>      1.000000
+    <b>Description:</b>  When using localized projectors the radius can be adjusted with 
+                  this parameter. 
+
+    <b>Key name:</b>     pseudopotential
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      ""
+    <b>Allowed:</b>      
+    <b>Description:</b>  External pseudopotentials may be specfied with this input key. The 
+                  format uses the atomic symbol followed by the pseudopotential file 
+                  name. pseudopotential = "Ni Ni.UPF O O.UPF" 
+
+</pre>
+## Exchange correlation options
+
+<pre>
+    <b>Key name:</b>     exchange_correlation_type
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      "AUTO_XC"
+    <b>Allowed:</b>      "hartree-fock" "vdw-df-c09" "sla+pw+pbe+vdw1" "VDW-DF" "vdw-df" 
+                  "gaupbe" "B3LYP" "hse" "mgga tb09" "AUTO_XC" "m06l" "VDW-DF-CX" 
+                  "tpss" "ev93" "optbk88" "sogga" "wc" "HSE" "HCTH" "hcth" "Q2D" 
+                  "q2d" "PBESOL" "tb09" "b86bpbe" "PW86PBE" "PBE0" "MGGA TB09" 
+                  "pw86pbe" "REVPBE" "pbe" "revpbe" "GGA PBE" "BLYP" "pbe0" "pbesol" 
+                  "blyp" "PBE" "GGA XP CP" "pw91" "GGA XB CP" "TB09" "optb86b" 
+                  "olyp" "BP" "GGA BLYP" "bp" "b3lyp" "LDA" "vdw-df-cx" "PW91" "PZ" 
+                  "pz" 
+    <b>Description:</b>  Most pseudopotentials specify the exchange correlation type they 
+                  were generated with and the default value of AUTO_XC means that 
+                  the type specified in the pseudopotial is what RMG will use. That 
+                  can be overridden by specifying a value here. 
+
+    <b>Key name:</b>     exx_fraction
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    -1.000000
+    <b>Max value:</b>    1.000000
+    <b>Default:</b>      -1.000000
+    <b>Description:</b>  when hybrid functional is used, the fraction of Exx 
+
+    <b>Key name:</b>     x_gamma_extrapolation
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "true"
+    <b>Description:</b>  if set true, use exx extrapolation to gamma 
+
+</pre>
+## Orbital occupation options
+
+<pre>
+    <b>Key name:</b>     MP_order
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Min value:</b>    0
+    <b>Max value:</b>    5
+    <b>Default:</b>      2
+    <b>Description:</b>  order of Methefessel Paxton occupation. 
+
+    <b>Key name:</b>     dos_broading
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    0.000000e+00
+    <b>Max value:</b>    1.000000
+    <b>Default:</b>      0.100000
+    <b>Description:</b>  For DOS with Gaussian broading method 
+
+    <b>Key name:</b>     dos_method
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      "tetrahedra"
+    <b>Allowed:</b>      "Gaussian" "tetrahedra" 
+    <b>Description:</b>  tetrahedra or gauss smearing method for DOS calculation 
+
+    <b>Key name:</b>     occupation_electron_temperature_eV
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    0.000000e+00
+    <b>Max value:</b>    2.000000
+    <b>Default:</b>      0.040000
+    <b>Description:</b>  Target electron temperature when not using fixed occupations. 
+
+    <b>Key name:</b>     occupation_number_mixing
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    0.000000e+00
+    <b>Max value:</b>    1.000000
+    <b>Default:</b>      1.000000
+    <b>Description:</b>  Mixing parameter for orbital occupations when not using fixed 
+                  occupations. 
+
+    <b>Key name:</b>     occupations_type
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      "Fermi Dirac"
+    <b>Allowed:</b>      "Error Function" "Gaussian" "Fermi Dirac" "MethfesselPaxton" "Cold 
+                  Smearing" "Fixed" 
+    <b>Description:</b>  RMG supports several different ways of specifying orbital 
+                  occupations. For a spin polarized system one may specify the 
+                  occupations for up and down separately. In the case of a non-zero 
+                  electronic temperature these will be adjusted as the calculation 
+                  proceeds based on this setting. 
+
+    <b>Key name:</b>     states_count_and_occupation
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      ""
+    <b>Allowed:</b>      
+    <b>Description:</b>  Occupation string for states. Format for a system with 240 
+                  electrons and 20 unoccupied states would be. "120 2.0 20 0.0" 
+
+    <b>Key name:</b>     states_count_and_occupation_spin_down
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      ""
+    <b>Allowed:</b>      
+    <b>Description:</b>  Occupation string for spin down states. Format is the same as for 
+                  states_count_and_occupation. Total number of states must match 
+                  spin up occupation string. 
+
+    <b>Key name:</b>     states_count_and_occupation_spin_up
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      ""
+    <b>Allowed:</b>      
+    <b>Description:</b>  Occupation string for spin up states. Format is the same as for 
+                  states_count_and_occupation. Total number of states must match 
+                  spin down occupation string. 
+
+    <b>Key name:</b>     unoccupied_states_per_kpoint
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Min value:</b>    0
+    <b>Max value:</b>    2147483647
+    <b>Default:</b>      10
+    <b>Description:</b>  The number of unoccupied orbitals. A value that is 15-20% of the 
+                  number of occupied orbitals generally works well. 
+
+</pre>
+## Charge density mixing options
+
+<pre>
+    <b>Key name:</b>     charge_broyden_order
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Min value:</b>    1
+    <b>Max value:</b>    10
+    <b>Default:</b>      5
+    <b>Description:</b>  Number of previous steps to use when Broyden mixing is used to 
+                  update the charge density. 
+
+    <b>Key name:</b>     charge_broyden_scale
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    0.000000e+00
+    <b>Max value:</b>    1.000000
+    <b>Default:</b>      0.500000
+    <b>Description:</b>  
+
+    <b>Key name:</b>     charge_density_mixing
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    0.000000e+00
+    <b>Max value:</b>    1.000000
+    <b>Default:</b>      0.500000
+    <b>Description:</b>  Proportion of the current charge density to replace with the new 
+                  density after each scf step when linear mixing is used. 
+
+    <b>Key name:</b>     charge_mixing_type
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Default:</b>      "Pulay"
+    <b>Allowed:</b>      "Broyden" "Pulay" "Linear" 
+    <b>Description:</b>  RMG supports Broyden, Pulay and Linear mixing When the davidson 
+                  Kohn-Sham solver is selected Broyden or Pulay are preferred. For 
+                  the multigrid solver Linear with potential acceleration is often 
+                  (but not always) the best choice. 
+
+    <b>Key name:</b>     charge_pulay_Gspace
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "false"
+    <b>Description:</b>  if set true, charge density mixing the residual in G space 
+
+    <b>Key name:</b>     charge_pulay_order
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Min value:</b>    1
+    <b>Max value:</b>    10
+    <b>Default:</b>      5
+    <b>Description:</b>  Number of previous steps to use when Pulay mixing is used to 
+                  update the charge density. 
+
+    <b>Key name:</b>     charge_pulay_refresh
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Min value:</b>    1
+    <b>Max value:</b>    2147483647
+    <b>Default:</b>      100
+    <b>Description:</b>  
+
+    <b>Key name:</b>     charge_pulay_scale
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    0.000000e+00
+    <b>Max value:</b>    1.000000
+    <b>Default:</b>      0.500000
+    <b>Description:</b>  
+
+    <b>Key name:</b>     potential_acceleration_constant_step
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Min value:</b>    0.000000e+00
+    <b>Max value:</b>    4.000000
+    <b>Default:</b>      0.000000e+00
+    <b>Description:</b>  When set to a non-zero value this parameter causes RMG to perform 
+                  a band by band update of the self-consistent potential during the 
+                  course of an SCF step when the multigrid kohn_sham_solver is 
+                  chosen. This means that updates to the lower energy orbitals are 
+                  incorporated into the SCF potential seen by the higher energy 
+                  orbitals as soon as they are computed. This can lead to faster 
+                  convergence and better stability for many systems. The option 
+                  should only be used with Linear mixing. Even when the davidson 
+                  solver is chosen this parameter may be used since the first few 
+                  steps with davidson usually uses the multigrid solver. 
+
+</pre>
+## Kohn Sham solver options
 
 <pre>
     <b>Key name:</b>     davidson_max_steps
@@ -530,180 +924,7 @@
                   with the ratio set by this parameter. 
 
 </pre>
-## Orbital occupation options:
-
-<pre>
-    <b>Key name:</b>     MP_order
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer
-    <b>Min value:</b>    0
-    <b>Max value:</b>    5
-    <b>Default:</b>      2
-    <b>Description:</b>  order of Methefessel Paxton occupation. 
-
-    <b>Key name:</b>     dos_broading
-    <b>Required:</b>     no
-    <b>Key type:</b>     double
-    <b>Min value:</b>    0.000000e+00
-    <b>Max value:</b>    1.000000
-    <b>Default:</b>      0.100000
-    <b>Description:</b>  For DOS with Gaussian broading method 
-
-    <b>Key name:</b>     dos_method
-    <b>Required:</b>     no
-    <b>Key type:</b>     string
-    <b>Default:</b>      "tetrahedra"
-    <b>Allowed:</b>      "Gaussian" "tetrahedra" 
-    <b>Description:</b>  tetrahedra or gauss smearing method for DOS calculation 
-
-    <b>Key name:</b>     occupation_electron_temperature_eV
-    <b>Required:</b>     no
-    <b>Key type:</b>     double
-    <b>Min value:</b>    0.000000e+00
-    <b>Max value:</b>    2.000000
-    <b>Default:</b>      0.040000
-    <b>Description:</b>  Target electron temperature when not using fixed occupations. 
-
-    <b>Key name:</b>     occupation_number_mixing
-    <b>Required:</b>     no
-    <b>Key type:</b>     double
-    <b>Min value:</b>    0.000000e+00
-    <b>Max value:</b>    1.000000
-    <b>Default:</b>      1.000000
-    <b>Description:</b>  Mixing parameter for orbital occupations when not using fixed 
-                  occupations. 
-
-    <b>Key name:</b>     occupations_type
-    <b>Required:</b>     no
-    <b>Key type:</b>     string
-    <b>Default:</b>      "Fermi Dirac"
-    <b>Allowed:</b>      "Error Function" "Gaussian" "Fermi Dirac" "MethfesselPaxton" "Cold 
-                  Smearing" "Fixed" 
-    <b>Description:</b>  RMG supports several different ways of specifying orbital 
-                  occupations. For a spin polarized system one may specify the 
-                  occupations for up and down separately. In the case of a non-zero 
-                  electronic temperature these will be adjusted as the calculation 
-                  proceeds based on this setting. 
-
-    <b>Key name:</b>     states_count_and_occupation
-    <b>Required:</b>     no
-    <b>Key type:</b>     string
-    <b>Default:</b>      ""
-    <b>Allowed:</b>      
-    <b>Description:</b>  Occupation string for states. Format for a system with 240 
-                  electrons and 20 unoccupied states would be. "120 2.0 20 0.0" 
-
-    <b>Key name:</b>     states_count_and_occupation_spin_down
-    <b>Required:</b>     no
-    <b>Key type:</b>     string
-    <b>Default:</b>      ""
-    <b>Allowed:</b>      
-    <b>Description:</b>  Occupation string for spin down states. Format is the same as for 
-                  states_count_and_occupation. Total number of states must match 
-                  spin up occupation string. 
-
-    <b>Key name:</b>     states_count_and_occupation_spin_up
-    <b>Required:</b>     no
-    <b>Key type:</b>     string
-    <b>Default:</b>      ""
-    <b>Allowed:</b>      
-    <b>Description:</b>  Occupation string for spin up states. Format is the same as for 
-                  states_count_and_occupation. Total number of states must match 
-                  spin down occupation string. 
-
-    <b>Key name:</b>     unoccupied_states_per_kpoint
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer
-    <b>Min value:</b>    0
-    <b>Max value:</b>    2147483647
-    <b>Default:</b>      10
-    <b>Description:</b>  The number of unoccupied orbitals. A value that is 15-20% of the 
-                  number of occupied orbitals generally works well. 
-
-</pre>
-## Charge density mixing options:
-
-<pre>
-    <b>Key name:</b>     charge_broyden_order
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer
-    <b>Min value:</b>    1
-    <b>Max value:</b>    10
-    <b>Default:</b>      5
-    <b>Description:</b>  Number of previous steps to use when Broyden mixing is used to 
-                  update the charge density. 
-
-    <b>Key name:</b>     charge_broyden_scale
-    <b>Required:</b>     no
-    <b>Key type:</b>     double
-    <b>Min value:</b>    0.000000e+00
-    <b>Max value:</b>    1.000000
-    <b>Default:</b>      0.500000
-    <b>Description:</b>  
-
-    <b>Key name:</b>     charge_density_mixing
-    <b>Required:</b>     no
-    <b>Key type:</b>     double
-    <b>Min value:</b>    0.000000e+00
-    <b>Max value:</b>    1.000000
-    <b>Default:</b>      0.500000
-    <b>Description:</b>  Proportion of the current charge density to replace with the new 
-                  density after each scf step when linear mixing is used. 
-
-    <b>Key name:</b>     charge_mixing_type
-    <b>Required:</b>     no
-    <b>Key type:</b>     string
-    <b>Default:</b>      "Pulay"
-    <b>Allowed:</b>      "Broyden" "Pulay" "Linear" 
-    <b>Description:</b>  RMG supports Broyden, Pulay and Linear mixing When the davidson 
-                  Kohn-Sham solver is selected Broyden or Pulay are preferred. For 
-                  the multigrid solver Linear with potential acceleration is often 
-                  (but not always) the best choice. 
-
-    <b>Key name:</b>     charge_pulay_order
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer
-    <b>Min value:</b>    1
-    <b>Max value:</b>    10
-    <b>Default:</b>      5
-    <b>Description:</b>  Number of previous steps to use when Pulay mixing is used to 
-                  update the charge density. 
-
-    <b>Key name:</b>     charge_pulay_refresh
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer
-    <b>Min value:</b>    1
-    <b>Max value:</b>    2147483647
-    <b>Default:</b>      100
-    <b>Description:</b>  
-
-    <b>Key name:</b>     charge_pulay_scale
-    <b>Required:</b>     no
-    <b>Key type:</b>     double
-    <b>Min value:</b>    0.000000e+00
-    <b>Max value:</b>    1.000000
-    <b>Default:</b>      0.500000
-    <b>Description:</b>  
-
-    <b>Key name:</b>     potential_acceleration_constant_step
-    <b>Required:</b>     no
-    <b>Key type:</b>     double
-    <b>Min value:</b>    0.000000e+00
-    <b>Max value:</b>    4.000000
-    <b>Default:</b>      0.000000e+00
-    <b>Description:</b>  When set to a non-zero value this parameter causes RMG to perform 
-                  a band by band update of the self-consistent potential during the 
-                  course of an SCF step when the multigrid kohn_sham_solver is 
-                  chosen. This means that updates to the lower energy orbitals are 
-                  incorporated into the SCF potential seen by the higher energy 
-                  orbitals as soon as they are computed. This can lead to faster 
-                  convergence and better stability for many systems. The option 
-                  should only be used with Linear mixing. Even when the davidson 
-                  solver is chosen this parameter may be used since the first few 
-                  steps with davidson usually uses the multigrid solver. 
-
-</pre>
-## Relaxation/Molecular dynamics options:
+## Relaxation and Molecular dynamics options
 
 <pre>
     <b>Key name:</b>     dynamic_time_counter
@@ -721,6 +942,17 @@
     <b>Max value:</b>    5
     <b>Default:</b>      5
     <b>Description:</b>  
+
+    <b>Key name:</b>     force_grad_order
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Min value:</b>    0
+    <b>Max value:</b>    12
+    <b>Default:</b>      8
+    <b>Description:</b>  Atomic forces may be computed to varying degrees of accuracy 
+                  depending on the requirements of a specific problem. A value of 0 
+                  implies highest accuracy which is obtained by using FFTs in place 
+                  of finite differencing. 
 
     <b>Key name:</b>     ionic_time_step
     <b>Required:</b>     no
@@ -844,6 +1076,12 @@
     <b>Allowed:</b>      "LBFGS" "MD Min" "Quick Min" "FIRE" "Fast Relax" 
     <b>Description:</b>  Type of relaxation method to use for structural optimizations. 
 
+    <b>Key name:</b>     renormalize_forces
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Default:</b>      "true"
+    <b>Description:</b>  Flag indicating whether or not to renormalize forces. 
+
     <b>Key name:</b>     tddft_time_step
     <b>Required:</b>     no
     <b>Key type:</b>     double
@@ -853,7 +1091,7 @@
     <b>Description:</b>  TDDFT time step for use in TDDFT mode 
 
 </pre>
-## Diagonalization options:
+## Diagonalization options
 
 <pre>
     <b>Key name:</b>     extra_random_lcao_states
@@ -928,7 +1166,7 @@
     <b>Description:</b>  Driver type used for subspace diagonalization of the eigenvectors. 
 
 </pre>
-## Performance related options:
+## Performance related options
 
 <pre>
     <b>Key name:</b>     mpi_queue_mode
@@ -980,7 +1218,7 @@
     <b>Description:</b>  Use internal numa setup if available. 
 
 </pre>
-## LDA+U options:
+## LDAU options
 
 <pre>
     <b>Key name:</b>     Hubbard_U
@@ -1007,7 +1245,7 @@
     <b>Description:</b>  Max radius of atomic orbitals to be used in LDA+U projectors. 
 
 </pre>
-## Miscellaneous options:
+## Miscellaneous options
 
 <pre>
     <b>Key name:</b>     E_POINTS
@@ -1055,48 +1293,12 @@
     <b>Description:</b>  Flag indicating whether or not to use alternate laplacian weights 
                   for some operators. 
 
-    <b>Key name:</b>     atomic_coordinate_type
-    <b>Required:</b>     no
-    <b>Key type:</b>     string
-    <b>Default:</b>      "Absolute"
-    <b>Allowed:</b>      "Absolute" "Cell Relative" 
-    <b>Description:</b>  Flag indicated whether or not atomic coordinates are absolute or 
-                  cell relative. 
-
-    <b>Key name:</b>     atomic_orbital_type
-    <b>Required:</b>     no
-    <b>Key type:</b>     string
-    <b>Default:</b>      "delocalized"
-    <b>Allowed:</b>      "delocalized" "localized" 
-    <b>Description:</b>  Atomic Orbital Type. Choices are localized and delocalized. 
-
     <b>Key name:</b>     boundary_condition_type
     <b>Required:</b>     no
     <b>Key type:</b>     string
     <b>Default:</b>      "Periodic"
     <b>Allowed:</b>      "Periodic" 
     <b>Description:</b>  Boundary condition type Only periodic is currently implemented. 
-
-    <b>Key name:</b>     bravais_lattice_type
-    <b>Required:</b>     no
-    <b>Key type:</b>     string
-    <b>Default:</b>      "Orthorhombic Primitive"
-    <b>Allowed:</b>      "Tetragonal Primitive" "Cubic Body Centered" "Orthorhombic 
-                  Primitive" "Cubic Face Centered" "Hexagonal Primitive" "Cubic 
-                  Primitive" "None" 
-    <b>Description:</b>  Bravais Lattice Type. 
-
-    <b>Key name:</b>     cell_movable
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer array
-    <b>Default:</b>      "0 0 0 0 0 0 0 0 0 "
-    <b>Description:</b>  9 numbers to control cell relaxation 
-
-    <b>Key name:</b>     cell_relax
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Default:</b>      "false"
-    <b>Description:</b>  flag to control unit cell relaxation 
 
     <b>Key name:</b>     charge_analysis
     <b>Required:</b>     no
@@ -1113,19 +1315,6 @@
     <b>Max value:</b>    500
     <b>Default:</b>      0
     <b>Description:</b>  How often to perform and write out charge analysis. 
-
-    <b>Key name:</b>     charge_pulay_Gspace
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Default:</b>      "false"
-    <b>Description:</b>  if set true, charge density mixing the residual in G space 
-
-    <b>Key name:</b>     crds_units
-    <b>Required:</b>     no
-    <b>Key type:</b>     string
-    <b>Default:</b>      "Bohr"
-    <b>Allowed:</b>      "Angstrom" "Bohr" 
-    <b>Description:</b>  Units for the atomic coordinates. 
 
     <b>Key name:</b>     cube_pot
     <b>Required:</b>     no
@@ -1216,23 +1405,6 @@
     <b>Default:</b>      "false"
     <b>Description:</b>  Specifies whether to set initial up and down density to be equal. 
 
-    <b>Key name:</b>     exchange_correlation_type
-    <b>Required:</b>     no
-    <b>Key type:</b>     string
-    <b>Default:</b>      "AUTO_XC"
-    <b>Allowed:</b>      "hartree-fock" "vdw-df-c09" "sla+pw+pbe+vdw1" "VDW-DF" "vdw-df" 
-                  "gaupbe" "B3LYP" "hse" "mgga tb09" "AUTO_XC" "m06l" "VDW-DF-CX" 
-                  "tpss" "ev93" "optbk88" "sogga" "wc" "HSE" "HCTH" "hcth" "Q2D" 
-                  "q2d" "PBESOL" "tb09" "b86bpbe" "PW86PBE" "PBE0" "MGGA TB09" 
-                  "pw86pbe" "REVPBE" "pbe" "revpbe" "GGA PBE" "BLYP" "pbe0" "pbesol" 
-                  "blyp" "PBE" "GGA XP CP" "pw91" "GGA XB CP" "TB09" "optb86b" 
-                  "olyp" "BP" "GGA BLYP" "bp" "b3lyp" "LDA" "vdw-df-cx" "PW91" "PZ" 
-                  "pz" 
-    <b>Description:</b>  Most pseudopotentials specify the exchange correlation type they 
-                  were generated with and the default value of AUTO_XC means that 
-                  the type specified in the pseudopotial is what RMG will use. That 
-                  can be overridden by specifying a value here. 
-
     <b>Key name:</b>     exx_int_flag
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
@@ -1258,32 +1430,6 @@
     <b>Description:</b>  Allocation sizes in finite difference routines less than this 
                   value are stack rather than heap based. 
 
-    <b>Key name:</b>     filter_dpot
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Default:</b>      "false"
-    <b>Description:</b>  Flag indicating whether or not to filter density depenedent 
-                  potentials. 
-
-    <b>Key name:</b>     filter_factor
-    <b>Required:</b>     no
-    <b>Key type:</b>     double
-    <b>Min value:</b>    0.060000
-    <b>Max value:</b>    1.000000
-    <b>Default:</b>      0.250000
-    <b>Description:</b>  Filtering factor. 
-
-    <b>Key name:</b>     force_grad_order
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer
-    <b>Min value:</b>    0
-    <b>Max value:</b>    12
-    <b>Default:</b>      8
-    <b>Description:</b>  Atomic forces may be computed to varying degrees of accuracy 
-                  depending on the requirements of a specific problem. A value of 0 
-                  implies highest accuracy which is obtained by using FFTs in place 
-                  of finite differencing. 
-
     <b>Key name:</b>     frac_symmetry
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
@@ -1297,14 +1443,6 @@
     <b>Default:</b>      "false"
     <b>Description:</b>  Flag indicating whether or not to freeze the density and occupied 
                   orbitals after a restart. 
-
-    <b>Key name:</b>     grid_spacing
-    <b>Required:</b>     no
-    <b>Key type:</b>     double
-    <b>Min value:</b>    0.000000e+00
-    <b>Max value:</b>    unlimited
-    <b>Default:</b>      0.350000
-    <b>Description:</b>  Approximate grid spacing (bohr). 
 
     <b>Key name:</b>     gw_residual_convergence_criterion
     <b>Required:</b>     no
@@ -1387,47 +1525,12 @@
     <b>Default:</b>      "false"
     <b>Description:</b>  if set to true, we use LaplacianCoeff.cpp to generate coeff 
 
-    <b>Key name:</b>     lattice_units
-    <b>Required:</b>     no
-    <b>Key type:</b>     string
-    <b>Default:</b>      "Bohr"
-    <b>Allowed:</b>      "Angstrom" "Alat" "Bohr" 
-    <b>Description:</b>  Units for the lattice vectors 
-
-    <b>Key name:</b>     lattice_vector
-    <b>Required:</b>     no
-    <b>Key type:</b>     double array
-    <b>Default:</b>      "Not done yet"
-    <b>Description:</b>  Lattice vectors, a0, a1, a2 
-
     <b>Key name:</b>     lcao_use_empty_orbitals
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
     <b>Default:</b>      "false"
     <b>Description:</b>  Some pseudopotentials contain unbound atomic orbitals and this 
                   flag indicates whether or not they should be used for LCAO starts. 
-
-    <b>Key name:</b>     localize_localpp
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Default:</b>      "true"
-    <b>Description:</b>  The local potential associated with a particular ion also decays 
-                  rapidly in real-space with increasing r. As with beta projectors 
-                  truncating the real-space representation for large cells can lead 
-                  to significant computational savings with a small loss of accuracy 
-                  but it should be set to false for small cells. 
-
-    <b>Key name:</b>     localize_projectors
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Default:</b>      "true"
-    <b>Description:</b>  The Beta function projectors for a particular ion decay rapidly in 
-                  real-space with increasing r. For large cells truncating the 
-                  real-space representation of the projector can lead to significant 
-                  computational savings with a small loss of accuracy. For smaller 
-                  cells the computational cost is the same for localized or 
-                  delocalized projectors so it is better to set localize_projectors 
-                  to false. 
 
     <b>Key name:</b>     max_nlradius
     <b>Required:</b>     no
@@ -1476,12 +1579,6 @@
     <b>Max value:</b>    40000
     <b>Default:</b>      512
     <b>Description:</b>  Block size to use when applying the non-local and S operators. 
-
-    <b>Key name:</b>     noncollinear
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Default:</b>      "false"
-    <b>Description:</b>  if set true, calculate noncollinear 
 
     <b>Key name:</b>     num_wanniers
     <b>Required:</b>     no
@@ -1566,49 +1663,6 @@
     <b>Allowed:</b>      "pfft" "multigrid" 
     <b>Description:</b>  poisson solver. 
 
-    <b>Key name:</b>     potential_grid_refinement
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer
-    <b>Min value:</b>    0
-    <b>Max value:</b>    4
-    <b>Default:</b>      0
-    <b>Description:</b>  Ratio of the potential grid density to the wavefunction grid 
-                  density. For example if the wavefunction grid is (72,72,72) and 
-                  potential_grid_refinement = "2" then the potential grid would be 
-                  (144,144,144). The default value is 2 but it may sometimes be 
-                  beneficial to adjust this. (For USPP the minimum value is also 2 
-                  and it cannot be set lower. NCPP can be set to 1). 
-
-    <b>Key name:</b>     processor_grid
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer array
-    <b>Default:</b>      "1 1 1 "
-    <b>Description:</b>  Three-D (x,y,z) layout of the MPI processes. 
-
-    <b>Key name:</b>     projector_expansion_factor
-    <b>Required:</b>     no
-    <b>Key type:</b>     double
-    <b>Min value:</b>    0.500000
-    <b>Max value:</b>    3.000000
-    <b>Default:</b>      1.000000
-    <b>Description:</b>  When using localized projectors the radius can be adjusted with 
-                  this parameter. 
-
-    <b>Key name:</b>     pseudopotential
-    <b>Required:</b>     no
-    <b>Key type:</b>     string
-    <b>Default:</b>      ""
-    <b>Allowed:</b>      
-    <b>Description:</b>  External pseudopotentials may be specfied with this input key. The 
-                  format uses the atomic symbol followed by the pseudopotential file 
-                  name. pseudopotential = "Ni Ni.UPF O O.UPF" 
-
-    <b>Key name:</b>     renormalize_forces
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Default:</b>      "true"
-    <b>Description:</b>  Flag indicating whether or not to renormalize forces. 
-
     <b>Key name:</b>     require_huge_pages
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
@@ -1645,12 +1699,6 @@
     <b>Default:</b>      0
     <b>Description:</b>  
 
-    <b>Key name:</b>     spinorbit
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Default:</b>      "false"
-    <b>Description:</b>  if set true, calculate with spinorbit coupling 
-
     <b>Key name:</b>     sqrt_interpolation
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
@@ -1665,12 +1713,6 @@
     <b>Max value:</b>    2147483647
     <b>Default:</b>      64
     <b>Description:</b>  state_block used in nlforce. 
-
-    <b>Key name:</b>     stress
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Default:</b>      "false"
-    <b>Description:</b>  flag to control stress cacluation 
 
     <b>Key name:</b>     system_charge
     <b>Required:</b>     no
@@ -1783,13 +1825,6 @@
     <b>Description:</b>  when wannier90 is used to build wannier functions, the energy 
                   window parameter 
 
-    <b>Key name:</b>     wavefunction_grid
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer array
-    <b>Default:</b>      "1 1 1 "
-    <b>Description:</b>  Three-D (x,y,z) dimensions of the grid the wavefunctions are 
-                  defined on. 
-
     <b>Key name:</b>     write_orbital_overlaps
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
@@ -1803,12 +1838,6 @@
     <b>Default:</b>      "false"
     <b>Description:</b>  Flag to write partial density of states. 
 
-    <b>Key name:</b>     x_gamma_extrapolation
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Default:</b>      "true"
-    <b>Description:</b>  if set true, use exx extrapolation to gamma 
-
     <b>Key name:</b>     z_average_output_mode
     <b>Required:</b>     no
     <b>Key type:</b>     string
@@ -1817,7 +1846,7 @@
     <b>Description:</b>  z_average_output_mode. 
 
 </pre>
-## Testing options:
+## Testing options
 
 <pre>
     <b>Key name:</b>     test_energy
