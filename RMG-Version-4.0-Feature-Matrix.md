@@ -1,4 +1,3 @@
-RMG Version 4.0 is a major update. As it approaches release this feature matrix will list currently supported features as well as tracking the status of new features.
 
 |Feature|Current status|
 |---------|--------------|
