@@ -1,3 +1,8 @@
+
+ -- A Real Space Multigrid Electronic structure code --
+ --      More information at www.rmgdft.org          --
+
+
 [\[Introduction \] ](#introduction)
 [\[Control options\] ](#control-options)
 [\[Cell parameter options\] ](#cell-parameter-options)
@@ -42,6 +47,12 @@
     
         description = "64 atom diamond cell test run at gamma point
         using a Vanderbilt ultrasoft pseudopotential"
+    
+    string vectors span multiple lines and are used to enter items like a kpoint list one item per line.
+    
+        kpoints = "0.00  0.00  0.00   0.50
+                   0.25  0.25  0.50   0.25
+                   0.50  0.50  0.50   0.25"
 
 
 ## Control options
@@ -407,15 +418,16 @@
     <b>Default:</b>      0.500000
     <b>Description:</b>  The stress criteria 
 
-    <b>Key name:</b>     tddft_steps
+    <b>Key name:</b>     system_charge
     <b>Required:</b>     no
-    <b>Key type:</b>     integer
+    <b>Key type:</b>     double
     <b>Expert:</b>       No
     <b>Experimental:</b> No
-    <b>Min value:</b>    0
-    <b>Max value:</b>    2147483647
-    <b>Default:</b>      2000
-    <b>Description:</b>  Maximum number of tddft steps to perform. 
+    <b>Min value:</b>    -unlimited
+    <b>Max value:</b>    unlimited
+    <b>Default:</b>      0.000000e+00
+    <b>Description:</b>  Number of excess holes in the system (useful for doped systems). 
+                  Example: 2 means system is missing two electrons 
 
     <b>Key name:</b>     time_reversal
     <b>Required:</b>     no
@@ -434,6 +446,15 @@
     <b>Allowed:</b>      "DFT-D3" "DFT-D2" "Grimme-D2" "None" 
     <b>Description:</b>  Type of vdw correction 
 
+    <b>Key name:</b>     vdwdf_grid_type
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Default:</b>      "Coarse"
+    <b>Allowed:</b>      "Fine" "Coarse" 
+    <b>Description:</b>  Type of grid to use when computing vdw-df correlation. 
+
     <b>Key name:</b>     vdwdf_kernel_filepath
     <b>Required:</b>     no
     <b>Key type:</b>     string
@@ -442,6 +463,14 @@
     <b>Default:</b>      "vdW_kernel_table"
     <b>Allowed:</b>      
     <b>Description:</b>  File/path for vdW_kernel_table data. 
+
+    <b>Key name:</b>     verbose
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Default:</b>      "false"
+    <b>Description:</b>  Flag for writing out extra information 
 
     <b>Key name:</b>     wannier90
     <b>Required:</b>     no
@@ -473,24 +502,6 @@
     <b>Description:</b>  How often to write checkpoint files during the initial quench in 
                   units of SCF steps. During structural relaxations of molecular 
                   dynamics checkpoints are written each ionic step. 
-
-    <b>Key name:</b>     write_eigvals_period
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer
-    <b>Expert:</b>       No
-    <b>Experimental:</b> No
-    <b>Min value:</b>    1
-    <b>Max value:</b>    100
-    <b>Default:</b>      5
-    <b>Description:</b>  How often to output eigenvalues in units of scf steps. 
-
-    <b>Key name:</b>     write_pseudopotential_plots
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Expert:</b>       No
-    <b>Experimental:</b> No
-    <b>Default:</b>      "false"
-    <b>Description:</b>  Flag to indicate whether or not to write pseudopotential plots. 
 
     <b>Key name:</b>     write_qmcpack_restart
     <b>Required:</b>     no
@@ -562,6 +573,15 @@
     <b>Allowed:</b>      "Angstrom" "Bohr" 
     <b>Description:</b>  Units for the atomic coordinates. 
 
+    <b>Key name:</b>     frac_symmetry
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Default:</b>      "true"
+    <b>Description:</b>  For supercell calculation, one can disable the fractional 
+                  translation symmetry 
+
     <b>Key name:</b>     grid_spacing
     <b>Required:</b>     no
     <b>Key type:</b>     double
@@ -571,6 +591,18 @@
     <b>Max value:</b>    unlimited
     <b>Default:</b>      0.350000
     <b>Description:</b>  Approximate grid spacing (bohr). 
+
+    <b>Key name:</b>     kpoint_distribution
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    -2147483647
+    <b>Max value:</b>    2147483647
+    <b>Default:</b>      -1
+    <b>Description:</b>  This option affects kpoint parallelization. If there are M MPI 
+                  procs then N = M/kpoint_distribution procs are assigned to each 
+                  kpoint. M must be evenly divisible by kpoint_distribution. 
 
     <b>Key name:</b>     kpoint_is_shift
     <b>Required:</b>     no
@@ -627,6 +659,14 @@
     <b>Experimental:</b> No
     <b>Default:</b>      "1 1 1 "
     <b>Description:</b>  Three-D (x,y,z) layout of the MPI processes. 
+
+    <b>Key name:</b>     use_symmetry
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Default:</b>      "true"
+    <b>Description:</b>  For non-gamma point, always true, for gamma point, optional 
 
     <b>Key name:</b>     wavefunction_grid
     <b>Required:</b>     no
@@ -766,6 +806,16 @@
     <b>Description:</b>  External pseudopotentials may be specfied with this input key. The 
                   format uses the atomic symbol followed by the pseudopotential file 
                   name. pseudopotential = "Ni Ni.UPF O O.UPF" 
+
+    <b>Key name:</b>     use_bessel_projectors
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Expert:</b>       No
+    <b>Experimental:</b> Yes
+    <b>Default:</b>      "false"
+    <b>Description:</b>  When a semi-local pseudopotential is being used projectors will be 
+                  generated using Bloechl's procedure with Bessel functions as the 
+                  basis set if this is true. 
 
 </pre>
 ## Kohn Sham solver options
@@ -1502,6 +1552,17 @@
 ## Performance related options
 
 <pre>
+    <b>Key name:</b>     fd_allocation_limit
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Expert:</b>       Yes
+    <b>Experimental:</b> No
+    <b>Min value:</b>    1024
+    <b>Max value:</b>    262144
+    <b>Default:</b>      65536
+    <b>Description:</b>  Allocation sizes in finite difference routines less than this 
+                  value are stack rather than heap based. 
+
     <b>Key name:</b>     mpi_queue_mode
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
@@ -1539,6 +1600,17 @@
     <b>Default:</b>      "false"
     <b>Description:</b>  If set RMG assumes that sufficient huge pages are available. Bad 
                   things may happen if this is not true. 
+
+    <b>Key name:</b>     rmg_threads_per_node
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Expert:</b>       Yes
+    <b>Experimental:</b> No
+    <b>Min value:</b>    0
+    <b>Max value:</b>    64
+    <b>Default:</b>      0
+    <b>Description:</b>  Number of Multigrid/Davidson threads each MPI process will use. A 
+                  value of 0 means set automatically. 
 
     <b>Key name:</b>     spin_manager_thread
     <b>Required:</b>     no
@@ -1636,6 +1708,55 @@
     <b>Description:</b>  Max radius of atomic orbitals to be used in LDA+U projectors. 
 
 </pre>
+## TDDFT related options
+
+<pre>
+    <b>Key name:</b>     restart_tddft
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Default:</b>      "false"
+    <b>Description:</b>  restart TDDFT 
+
+    <b>Key name:</b>     tddft_mode
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Default:</b>      "electric field"
+    <b>Allowed:</b>      "point charge" "electric field" 
+    <b>Description:</b>  TDDFT mode 
+
+    <b>Key name:</b>     tddft_qgau
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    0.000000e+00
+    <b>Max value:</b>    unlimited
+    <b>Default:</b>      1.000000
+    <b>Description:</b>  Gaussian parameter for point charge to Gaussian charge 
+
+    <b>Key name:</b>     tddft_qpos
+    <b>Required:</b>     no
+    <b>Key type:</b>     double array
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Default:</b>      "Not done yet"
+    <b>Description:</b>  cartesian coordinate of the point charge for tddft 
+
+    <b>Key name:</b>     tddft_steps
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    0
+    <b>Max value:</b>    2147483647
+    <b>Default:</b>      2000
+    <b>Description:</b>  Maximum number of tddft steps to perform. 
+
+</pre>
 ## Poisson solver options
 
 <pre>
@@ -1702,6 +1823,16 @@
     <b>Description:</b>  Time step to use in the poisson multigrid solver on the finest 
                   level. 
 
+    <b>Key name:</b>     poisson_mg_levels
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    -1
+    <b>Max value:</b>    6
+    <b>Default:</b>      -1
+    <b>Description:</b>  Number of multigrid levels to use in the hartree multigrid solver. 
+
     <b>Key name:</b>     poisson_mucycles
     <b>Required:</b>     no
     <b>Key type:</b>     integer
@@ -1745,9 +1876,86 @@
     <b>Description:</b>  poisson solver. 
 
 </pre>
+## 
+
+<pre>
+    <b>Key name:</b>     charge_analysis_period
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    0
+    <b>Max value:</b>    500
+    <b>Default:</b>      0
+    <b>Description:</b>  How often to perform and write out charge analysis. 
+
+    <b>Key name:</b>     output_rho_xsf
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Default:</b>      "false"
+    <b>Description:</b>  Generate xsf format for electronic density. 
+
+    <b>Key name:</b>     write_eigvals_period
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    1
+    <b>Max value:</b>    100
+    <b>Default:</b>      5
+    <b>Description:</b>  How often to output eigenvalues in units of scf steps. 
+
+    <b>Key name:</b>     write_orbital_overlaps
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Default:</b>      "false"
+    <b>Description:</b>  If true the orbital overlap matrix from successive MD steps is 
+                  written. 
+
+    <b>Key name:</b>     write_pdos
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Default:</b>      "false"
+    <b>Description:</b>  Flag to write partial density of states. 
+
+    <b>Key name:</b>     write_pseudopotential_plots
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Default:</b>      "false"
+    <b>Description:</b>  Flag to indicate whether or not to write pseudopotential plots. 
+
+</pre>
 ## Testing options
 
 <pre>
+    <b>Key name:</b>     test_bond_length
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    0.000000e+00
+    <b>Max value:</b>    20.000000
+    <b>Default:</b>      nan
+    <b>Description:</b>  Expected dimer bond length for testing. 
+
+    <b>Key name:</b>     test_bond_length_tolerance
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    1.000000e-04
+    <b>Max value:</b>    0.100000
+    <b>Default:</b>      1.000000e-03
+    <b>Description:</b>  Test bond length tolerance. 
+
     <b>Key name:</b>     test_energy
     <b>Required:</b>     no
     <b>Key type:</b>     double
@@ -1847,16 +2055,6 @@
     <b>Allowed:</b>      "Voronoi" "None" 
     <b>Description:</b>  Type of charge analysis to use. Only Voronoi deformation density 
                   is currently available. 
-
-    <b>Key name:</b>     charge_analysis_period
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer
-    <b>Expert:</b>       No
-    <b>Experimental:</b> No
-    <b>Min value:</b>    0
-    <b>Max value:</b>    500
-    <b>Default:</b>      0
-    <b>Description:</b>  How often to perform and write out charge analysis. 
 
     <b>Key name:</b>     cube_pot
     <b>Required:</b>     no
@@ -1983,26 +2181,6 @@
                   option should be set to false if you receive warnings about 
                   negative charge densities after interpolation. 
 
-    <b>Key name:</b>     fd_allocation_limit
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer
-    <b>Expert:</b>       No
-    <b>Experimental:</b> No
-    <b>Min value:</b>    1024
-    <b>Max value:</b>    262144
-    <b>Default:</b>      65536
-    <b>Description:</b>  Allocation sizes in finite difference routines less than this 
-                  value are stack rather than heap based. 
-
-    <b>Key name:</b>     frac_symmetry
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Expert:</b>       No
-    <b>Experimental:</b> No
-    <b>Default:</b>      "true"
-    <b>Description:</b>  For supercell calculation, one can disable the fractional 
-                  translation symmetry 
-
     <b>Key name:</b>     freeze_occupied
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
@@ -2043,20 +2221,34 @@
     <b>Description:</b>  Special purpose flag which will force use of an FFT for the 
                   kinetic energy operator. 
 
-    <b>Key name:</b>     kpoint_distribution
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer
+    <b>Key name:</b>     kpoints
+    <b>Required:</b>     yes
+    <b>Key type:</b>     string
     <b>Expert:</b>       No
     <b>Experimental:</b> No
-    <b>Min value:</b>    -2147483647
-    <b>Max value:</b>    2147483647
-    <b>Default:</b>      -1
-    <b>Description:</b>  
+    <b>Default:</b>      ""
+    <b>Allowed:</b>      
+    <b>Description:</b>  Normally kpoints are specified using the kpoint_mesh and 
+                  kpoint_is_shift options but one can also enter a list of kpoints 
+                  and their weights with this option. If kpoint_mesh is not 
+                  specified or this is a bandstructure calculation this is required 
+                  otherwise it is optional. 
+
+    <b>Key name:</b>     kpoints_bandstructure
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Default:</b>      ""
+    <b>Allowed:</b>      
+    <b>Description:</b>  List of kpoints to use in a bandstructure calculation. For more 
+                  detailed information look at the github wiki page on kpoint 
+                  calculations. 
 
     <b>Key name:</b>     laplacian_autocoeff
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
-    <b>Expert:</b>       No
+    <b>Expert:</b>       Yes
     <b>Experimental:</b> No
     <b>Default:</b>      "false"
     <b>Description:</b>  if set to true, we use LaplacianCoeff.cpp to generate coeff 
@@ -2064,7 +2256,7 @@
     <b>Key name:</b>     laplacian_offdiag
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
-    <b>Expert:</b>       No
+    <b>Expert:</b>       Yes
     <b>Experimental:</b> No
     <b>Default:</b>      "false"
     <b>Description:</b>  if set to true, we use LaplacianCoeff.cpp to generate coeff 
@@ -2098,32 +2290,6 @@
     <b>Default:</b>      0
     <b>Description:</b>  number of wannier functions to be used in wannier90 
 
-    <b>Key name:</b>     output_rho_xsf
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Expert:</b>       No
-    <b>Experimental:</b> No
-    <b>Default:</b>      "false"
-    <b>Description:</b>  Generate xsf format for electronic density. 
-
-    <b>Key name:</b>     poisson_mg_levels
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer
-    <b>Expert:</b>       No
-    <b>Experimental:</b> No
-    <b>Min value:</b>    -1
-    <b>Max value:</b>    6
-    <b>Default:</b>      -1
-    <b>Description:</b>  Number of multigrid levels to use in the hartree multigrid solver. 
-
-    <b>Key name:</b>     restart_tddft
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Expert:</b>       No
-    <b>Experimental:</b> No
-    <b>Default:</b>      "false"
-    <b>Description:</b>  restart TDDFT 
-
     <b>Key name:</b>     rmg2bgw
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
@@ -2131,17 +2297,6 @@
     <b>Experimental:</b> Yes
     <b>Default:</b>      "false"
     <b>Description:</b>  Write wavefunction in G-space to BerkeleyGW WFN file. 
-
-    <b>Key name:</b>     rmg_threads_per_node
-    <b>Required:</b>     no
-    <b>Key type:</b>     integer
-    <b>Expert:</b>       No
-    <b>Experimental:</b> No
-    <b>Min value:</b>    0
-    <b>Max value:</b>    64
-    <b>Default:</b>      0
-    <b>Description:</b>  Number of Multigrid/Davidson threads each MPI process will use. A 
-                  value of 0 means set automatically. 
 
     <b>Key name:</b>     scf_steps_offset
     <b>Required:</b>     no
@@ -2156,49 +2311,11 @@
     <b>Key name:</b>     sqrt_interpolation
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
-    <b>Expert:</b>       No
+    <b>Expert:</b>       Yes
     <b>Experimental:</b> No
     <b>Default:</b>      "false"
     <b>Description:</b>  Flag indicating whether or not to use square root technique for 
                   density interpolation. 
-
-    <b>Key name:</b>     system_charge
-    <b>Required:</b>     no
-    <b>Key type:</b>     double
-    <b>Expert:</b>       No
-    <b>Experimental:</b> No
-    <b>Min value:</b>    -unlimited
-    <b>Max value:</b>    unlimited
-    <b>Default:</b>      0.000000e+00
-    <b>Description:</b>  Number of excess holes in the system (useful for doped systems). 
-                  Example: 2 means system is missing two electrons 
-
-    <b>Key name:</b>     tddft_mode
-    <b>Required:</b>     no
-    <b>Key type:</b>     string
-    <b>Expert:</b>       No
-    <b>Experimental:</b> No
-    <b>Default:</b>      "electric field"
-    <b>Allowed:</b>      "point charge" "electric field" 
-    <b>Description:</b>  TDDFT mode 
-
-    <b>Key name:</b>     tddft_qgau
-    <b>Required:</b>     no
-    <b>Key type:</b>     double
-    <b>Expert:</b>       No
-    <b>Experimental:</b> No
-    <b>Min value:</b>    0.000000e+00
-    <b>Max value:</b>    unlimited
-    <b>Default:</b>      1.000000
-    <b>Description:</b>  Gaussian parameter for point charge to Gaussian charge 
-
-    <b>Key name:</b>     tddft_qpos
-    <b>Required:</b>     no
-    <b>Key type:</b>     double array
-    <b>Expert:</b>       No
-    <b>Experimental:</b> No
-    <b>Default:</b>      "Not done yet"
-    <b>Description:</b>  cartesian coordinate of the point charge for tddft 
 
     <b>Key name:</b>     total_scf_steps_offset
     <b>Required:</b>     no
@@ -2217,31 +2334,6 @@
     <b>Experimental:</b> No
     <b>Default:</b>      "true"
     <b>Description:</b>  if set to true, we use Cpdgemr2d to change matrix distribution 
-
-    <b>Key name:</b>     use_symmetry
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Expert:</b>       No
-    <b>Experimental:</b> No
-    <b>Default:</b>      "true"
-    <b>Description:</b>  For non-gamma point, always true, for gamma point, optional 
-
-    <b>Key name:</b>     vdwdf_grid_type
-    <b>Required:</b>     no
-    <b>Key type:</b>     string
-    <b>Expert:</b>       No
-    <b>Experimental:</b> No
-    <b>Default:</b>      "Coarse"
-    <b>Allowed:</b>      "Fine" "Coarse" 
-    <b>Description:</b>  Type of grid to use when computing vdw-df correlation. 
-
-    <b>Key name:</b>     verbose
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Expert:</b>       No
-    <b>Experimental:</b> No
-    <b>Default:</b>      "false"
-    <b>Description:</b>  Flag for writing out extra information 
 
     <b>Key name:</b>     vxc_diag_nmax
     <b>Required:</b>     no
@@ -2283,23 +2375,6 @@
     <b>Default:</b>      1.000000
     <b>Description:</b>  when wannier90 is used to build wannier functions, the energy 
                   window parameter 
-
-    <b>Key name:</b>     write_orbital_overlaps
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Expert:</b>       No
-    <b>Experimental:</b> No
-    <b>Default:</b>      "false"
-    <b>Description:</b>  If true the orbital overlap matrix from successive MD steps is 
-                  written. 
-
-    <b>Key name:</b>     write_pdos
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Expert:</b>       No
-    <b>Experimental:</b> No
-    <b>Default:</b>      "false"
-    <b>Description:</b>  Flag to write partial density of states. 
 
     <b>Key name:</b>     z_average_output_mode
     <b>Required:</b>     no
