@@ -633,7 +633,7 @@
     <b>Key type:</b>     double array
     <b>Expert:</b>       No
     <b>Experimental:</b> No
-    <b>Default:</b>      "Not done yet"
+    <b>Default:</b>      "None"
     <b>Description:</b>  Lattice vectors, a0, a1, a2 
 
     <b>Key name:</b>     potential_grid_refinement
