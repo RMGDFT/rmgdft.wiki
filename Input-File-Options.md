@@ -1,4 +1,3 @@
-
  -- A Real Space Multigrid Electronic structure code --
  --      More information at www.rmgdft.org          --
 
@@ -550,7 +549,7 @@
     <b>Key type:</b>     string
     <b>Expert:</b>       No
     <b>Experimental:</b> No
-    <b>Default:</b>      "Orthorhombic Primitive"
+    <b>Default:</b>      "None"
     <b>Allowed:</b>      "Tetragonal Primitive" "Cubic Body Centered" "Orthorhombic 
                   Primitive" "Cubic Face Centered" "Hexagonal Primitive" "Cubic 
                   Primitive" "None" 
