@@ -9,13 +9,14 @@ RMG uses [Cmake](http://www.cmake.org) to manage the build process.[Cmake](http:
 ### Minimum prerequisites
 * Cmake v3.1 (earlier versions may work but have not been extensively tested)
 * Hardware platform with a 64 bit architecture.
-* C++ compiler that supports the C++11 standard. GCC versions 4.8.1 and higher are known to work.
-* Boost libraries. Versions 1.5.3 and higher.
+* C++ compiler that supports the C++17 standard. GCC versions 7 and higher are known to work.
+* Boost libraries. Versions 1.61 and higher.
 * Blas libraries.
 * Message passing (MPI) library that supports MPI_THREAD_SERIALIZED.
 
 ### Optional packages
 * Cuda GPU computing libraries version 9.0 or higher.
+* ROCM/HIP computing libraries version 5.4 or higher.
 * Openbabel chemistry toolbox.
 * PLplot scientific plotting package.
 
@@ -24,15 +25,18 @@ Obtain the code from the RMG git [repository](https://github.com/RMGDFT/rmgdft)
 If you have git installed on your local machine use <BR><BR>
 `git clone https://github.com/RMGDFT/rmgdft.git`<BR><BR>
 this will download the most recent code (not necessarily the most stable code).<BR><BR>
+Alternatively you can download a tar or zip archive of a tagged release from [releases](https://github.com/RMGDFT/rmgdft/releases)
 After downloading/unpacking the code or cloning it cd into the top level directory and execute the following instructions from the command line.<BR><BR>
 `mkdir build`<BR>
 `cd build`<BR>
 `cmake ..`<BR><BR>
-If you are trying to build a GPU enabled version of RMG change the last line to<BR><BR>
-`cmake -DRMG_GPU_ENABLED=1 ..`<BR><BR>
+If you are trying to build a CUDA enabled version of RMG change the last line to<BR><BR>
+`cmake -DRMG_CUDA_ENABLED=1 ..`<BR><BR>
+If you are trying to build a ROCM/HIP enabled version of RMG change the last line to<BR><BR>
+`cmake -DRMG_HIP_ENABLED=1 ..`<BR><BR>
 If cmake completes without errors you can now try building RMG using <BR>                             
 `make -jN rmg-cpu`<BR><BR>
-or if you have used -DRMG_GPU_ENABLED=1<BR><BR>
+or if you have used -DRMG_CUDA_ENABLED=1 or -DRMG_HIP_ENABLED=1<BR><BR>
 `make -jN rmg-gpu`<BR><BR>
 where N is the number of CPU cores to use in a parallel build.
 
