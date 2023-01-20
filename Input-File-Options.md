@@ -57,6 +57,33 @@
 ## Control options
 
 <pre>
+    <b>Key name:</b>     AFM
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Default:</b>      "false"
+    <b>Description:</b>  if set true, anti-feromagnetic will be forced by symmetry 
+                  operation if exist 
+
+    <b>Key name:</b>     STM_bias
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Default:</b>      "-1.0 1.0"
+    <b>Allowed:</b>      
+    <b>Description:</b>  bias (in unit of Volt) for STM calculation 
+
+    <b>Key name:</b>     STM_height
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Default:</b>      "2.0 4.0"
+    <b>Allowed:</b>      
+    <b>Description:</b>  height range for STM calculation 
+
     <b>Key name:</b>     a_length
     <b>Required:</b>     no
     <b>Key type:</b>     double
@@ -93,10 +120,10 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "Quench Electrons"
-    <b>Allowed:</b>      "Exx Only" "NEB Relax" "Band Structure Only" "Psi Plot" "Plot" 
-                  "Constant Pressure And Energy" "TDDFT" "Dimer Relax" "Constant 
-                  Temperature And Energy" "Constant Volume And Energy" "Relax 
-                  Structure" "Quench Electrons" 
+    <b>Allowed:</b>      "Exx Only" "NEB Relax" "STM" "Band Structure Only" "Psi Plot" 
+                  "Plot" "Constant Pressure And Energy" "TDDFT" "Dimer Relax" 
+                  "Constant Temperature And Energy" "Constant Volume And Energy" 
+                  "Relax Structure" "Quench Electrons" 
     <b>Description:</b>  Type of calculation to perform. 
 
     <b>Key name:</b>     cell_relax
@@ -173,6 +200,16 @@
     <b>Description:</b>  Units to be used when writing energy values to the output file. 
                   Hartrees or Rydbergs are available. 
 
+    <b>Key name:</b>     epsg_guard
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    0.000000e+00
+    <b>Max value:</b>    1.000000e-05
+    <b>Default:</b>      1.000000e-07
+    <b>Description:</b>  GGA guard value for low density regions. 
+
     <b>Key name:</b>     exx_integrals_filepath
     <b>Required:</b>     no
     <b>Key type:</b>     string
@@ -187,7 +224,7 @@
     <b>Key type:</b>     string
     <b>Expert:</b>       No
     <b>Experimental:</b> No
-    <b>Default:</b>      "Distributed fft"
+    <b>Default:</b>      "Local fft"
     <b>Allowed:</b>      "Local fft" "Distributed fft" 
     <b>Description:</b>  FFT mode for exact exchange computations. 
 
@@ -199,6 +236,15 @@
     <b>Default:</b>      "gygi-baldereschi"
     <b>Allowed:</b>      "none" "gygi-baldereschi" 
     <b>Description:</b>  Exact exchange method for handling exx divergence at G=0. 
+
+    <b>Key name:</b>     gpu_managed_memory
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Expert:</b>       Yes
+    <b>Experimental:</b> No
+    <b>Default:</b>      "false"
+    <b>Description:</b>  Some AMD and Nvidia GPUs support managed gou memory which is 
+                  useful when GPU memory limits are exceeded. 
 
     <b>Key name:</b>     input_tddft_file
     <b>Required:</b>     no
@@ -360,6 +406,16 @@
     <b>Allowed:</b>      
     <b>Description:</b>  File/path for runtime disk storage of qfunctions. 
 
+    <b>Key name:</b>     qmc_nband
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    0
+    <b>Max value:</b>    2147483647
+    <b>Default:</b>      0
+    <b>Description:</b>  The number of band used in rmg-qmcpack interface. 
+
     <b>Key name:</b>     read_serial_restart
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
@@ -380,6 +436,16 @@
     <b>Description:</b>  The RMS value of the change in the total potential from step to 
                   step where we assume self consistency has been achieved. 
 
+    <b>Key name:</b>     semilocal_projectors
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    6
+    <b>Max value:</b>    40
+    <b>Default:</b>      10
+    <b>Description:</b>  Controls the number of semilocal projectors. 
+
     <b>Key name:</b>     spinorbit
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
@@ -394,8 +460,8 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "LCAO Start"
-    <b>Allowed:</b>      "Modified LCAO Start" "Restart TDDFT" "Start TDDFT" "Gaussian 
-                  Start" "FIREBALL Start" "LCAO Start" "Restart From File" "Random 
+    <b>Allowed:</b>      "Modified LCAO Start" "Restart TDDFT" "Start TDDFT" "FIREBALL 
+                  Start" "Gaussian Start" "LCAO Start" "Restart From File" "Random 
                   Start" 
     <b>Description:</b>  Type of run. 
 
@@ -442,7 +508,7 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "None"
-    <b>Allowed:</b>      "DFT-D3" "DFT-D2" "Grimme-D2" "None" 
+    <b>Allowed:</b>      "DFT-D3" "Grimme-D2" "DFT-D2" "None" 
     <b>Description:</b>  Type of vdw correction 
 
     <b>Key name:</b>     vdwdf_grid_type
@@ -550,9 +616,9 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "None"
-    <b>Allowed:</b>      "Tetragonal Primitive" "Cubic Body Centered" "Orthorhombic 
-                  Primitive" "Cubic Face Centered" "Hexagonal Primitive" "Cubic 
-                  Primitive" "None" 
+    <b>Allowed:</b>      "Orthorhombic Primitive" "Monoclinic Primitive" "Tetragonal 
+                  Primitive" "Hexagonal Primitive" "Cubic Body Centered" "Triclinic 
+                  Primitive" "Cubic Face Centered" "Cubic Primitive" "None" 
     <b>Description:</b>  Bravais Lattice Type. 
 
     <b>Key name:</b>     cell_movable
@@ -625,7 +691,7 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "Bohr"
-    <b>Allowed:</b>      "Angstrom" "Alat" "Bohr" 
+    <b>Allowed:</b>      "Alat" "Angstrom" "Bohr" 
     <b>Description:</b>  Units for the lattice vectors 
 
     <b>Key name:</b>     lattice_vector
@@ -633,8 +699,10 @@
     <b>Key type:</b>     double array
     <b>Expert:</b>       No
     <b>Experimental:</b> No
-    <b>Default:</b>      "None"
-    <b>Description:</b>  Lattice vectors, a0, a1, a2 
+    <b>Default:</b>      "Not done yet"
+    <b>Description:</b>  The simulation cell may be specified using either lattice vectors, 
+                  a0, a1, a2 or by lattice constants and a bravais lattice type. If 
+                  lattice vectors are used they should be entered as a 3x3 matrix. 
 
     <b>Key name:</b>     potential_grid_refinement
     <b>Required:</b>     no
@@ -715,8 +783,18 @@
     <b>Experimental:</b> No
     <b>Min value:</b>    0.060000
     <b>Max value:</b>    1.000000
-    <b>Default:</b>      0.250000
+    <b>Default:</b>      1.000000
     <b>Description:</b>  Filtering factor. 
+
+    <b>Key name:</b>     internal_pseudo_type
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Default:</b>      "sg15"
+    <b>Allowed:</b>      "nc_accuracy" "sg15" "ultrasoft" 
+    <b>Description:</b>  Internal pseudopotential type. Choices are sg15, ultrasoft, 
+                  nc_accuracy 
 
     <b>Key name:</b>     localize_localpp
     <b>Required:</b>     no
@@ -854,6 +932,17 @@
                   For very large problems the N^3 scaling makes even a factor of 2 
                   prohibitively costly and the multigrid solver is a better choice. 
 
+    <b>Key name:</b>     davidson_premg
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    0
+    <b>Max value:</b>    8
+    <b>Default:</b>      4
+    <b>Description:</b>  If the davidson solver is selected this parameter controls the 
+                  number of multigrid steps to use before enabling davidson. 
+
     <b>Key name:</b>     kohn_sham_coarse_time_step
     <b>Required:</b>     no
     <b>Key type:</b>     double
@@ -978,14 +1067,13 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "AUTO_XC"
-    <b>Allowed:</b>      "hartree-fock" "vdw-df-c09" "sla+pw+pbe+vdw1" "VDW-DF" "vdw-df" 
-                  "gaupbe" "B3LYP" "hse" "mgga tb09" "AUTO_XC" "m06l" "VDW-DF-CX" 
-                  "tpss" "ev93" "optbk88" "sogga" "wc" "HSE" "HCTH" "hcth" "Q2D" 
-                  "q2d" "PBESOL" "tb09" "b86bpbe" "PW86PBE" "PBE0" "MGGA TB09" 
-                  "pw86pbe" "REVPBE" "pbe" "revpbe" "GGA PBE" "BLYP" "pbe0" "pbesol" 
-                  "blyp" "PBE" "GGA XP CP" "pw91" "GGA XB CP" "TB09" "optb86b" 
-                  "olyp" "BP" "GGA BLYP" "bp" "b3lyp" "LDA" "vdw-df-cx" "PW91" "PZ" 
-                  "pz" 
+    <b>Allowed:</b>      "hartree-fock" "VDW-DF" "vdw-df" "gaupbe" "HSE" "PBE0" "mgga tb09" 
+                  "TB09" "VDW-DF-CX" "optbk88" "AUTO_XC" "BLYP" "hse" "tb09" "GGA 
+                  BLYP" "GGA XB CP" "ev93" "GGA XP CP" "Q2D" "pbe0" "PW91" "pbe" 
+                  "bp" "vdw-df-c09" "optb86b" "pbesol" "pw91" "b86bpbe" "BP" "blyp" 
+                  "PBE" "pz" "PZ" "LDA" "hcth" "revpbe" "m06l" "REVPBE" "vdw-df-cx" 
+                  "pw86pbe" "B3LYP" "PW86PBE" "PBESOL" "sla+pw+pbe+vdw1" "sogga" 
+                  "q2d" "MGGA TB09" "GGA PBE" "wc" "tpss" "HCTH" "b3lyp" "olyp" 
     <b>Description:</b>  Most pseudopotentials specify the exchange correlation type they 
                   were generated with and the default value of AUTO_XC means that 
                   the type specified in the pseudopotial is what RMG will use. That 
@@ -1092,8 +1180,8 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "Fermi Dirac"
-    <b>Allowed:</b>      "Error Function" "Gaussian" "Fermi Dirac" "MethfesselPaxton" "Cold 
-                  Smearing" "Fixed" 
+    <b>Allowed:</b>      "MethfesselPaxton" "Cold Smearing" "Error Function" "Gaussian" 
+                  "Fermi Dirac" "Fixed" 
     <b>Description:</b>  RMG supports several different ways of specifying orbital 
                   occupations. For a spin polarized system one may specify the 
                   occupations for up and down separately. In the case of a non-zero 
@@ -1218,7 +1306,7 @@
     <b>Min value:</b>    1
     <b>Max value:</b>    2147483647
     <b>Default:</b>      100
-    <b>Description:</b>  
+    <b>Description:</b>  charge Pulay mixing reset steps. 
 
     <b>Key name:</b>     charge_pulay_scale
     <b>Required:</b>     no
@@ -1228,6 +1316,76 @@
     <b>Min value:</b>    0.000000e+00
     <b>Max value:</b>    1.000000
     <b>Default:</b>      0.500000
+    <b>Description:</b>  
+
+    <b>Key name:</b>     drho_precond
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Default:</b>      "false"
+    <b>Description:</b>  if set true, charge density residual is preconded with 
+                  q^2/(q^2+q0^2) 
+
+    <b>Key name:</b>     drho_precond_q0
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    0.000000e+00
+    <b>Max value:</b>    10.000000
+    <b>Default:</b>      0.500000
+    <b>Description:</b>  preconding the charge density residual by q^2/(q^2+q0^2) 
+
+    <b>Key name:</b>     ldau_mixing
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    0.000000e+00
+    <b>Max value:</b>    1.000000
+    <b>Default:</b>      1.000000
+    <b>Description:</b>  Proportion of the current ldau occupation to replace with the new 
+                  ones after each scf step when linear mixing is used. 
+
+    <b>Key name:</b>     ldau_mixing_type
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Default:</b>      "Linear"
+    <b>Allowed:</b>      "Broyden" "Pulay" "Linear" 
+    <b>Description:</b>  RMG supports Pulay and Linear mixing for DFT+U occupation mixing 
+
+    <b>Key name:</b>     ldau_pulay_order
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    1
+    <b>Max value:</b>    10
+    <b>Default:</b>      5
+    <b>Description:</b>  Number of previous steps to use when Pulay mixing is used to 
+                  update the ldau occupation . 
+
+    <b>Key name:</b>     ldau_pulay_refresh
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    1
+    <b>Max value:</b>    2147483647
+    <b>Default:</b>      100
+    <b>Description:</b>  ldau pulay mixing reset steps 
+
+    <b>Key name:</b>     ldau_pulay_scale
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    0.000000e+00
+    <b>Max value:</b>    1.000000
+    <b>Default:</b>      1.000000
     <b>Description:</b>  
 
     <b>Key name:</b>     potential_acceleration_constant_step
@@ -1544,8 +1702,18 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "auto"
-    <b>Allowed:</b>      "elpa" "cusolver" "auto" "scalapack" "magma" "lapack" 
+    <b>Allowed:</b>      "auto" "rocsolver" "elpa" "cusolver" "magma" "scalapack" "lapack" 
     <b>Description:</b>  Driver type used for subspace diagonalization of the eigenvectors. 
+
+    <b>Key name:</b>     subdiag_groups
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    1
+    <b>Max value:</b>    16
+    <b>Default:</b>      1
+    <b>Description:</b>  Number of scalapack or elpa groups. 
 
 </pre>
 ## Performance related options
@@ -1654,7 +1822,12 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "true"
-    <b>Description:</b>  Use asynchronous allreduce if available. 
+    <b>Description:</b>  RMG uses MPI_Allreduce function calls in several places and for 
+                  large problems these can account for a significant fraction of the 
+                  total run time. In most cases using the asynchronous MPI versions 
+                  of the functions is faster but this is not true for all platforms 
+                  and in that casesetting this flag to false can improve 
+                  performance. 
 
     <b>Key name:</b>     use_hwloc
     <b>Required:</b>     no
@@ -1671,7 +1844,16 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "true"
-    <b>Description:</b>  Use internal numa setup if available. 
+    <b>Description:</b>  Numa stands for Non Uniform Memory Access and means that the main 
+                  memory of a computer is organized into seperate distinct banks. 
+                  Each bank is then attached to a CPU core or group of cores and 
+                  while all cores can normally access all banks the access speed is 
+                  faster for directly attached banks. Ensuring that individual CPU 
+                  cores mostly access memory in banks they are directly attached to 
+                  can have a large impact on performance. Process mapping that does 
+                  this can normally be done when jobs are submitted and run via 
+                  arguments to mpirun/mpiexec but if this is not done RMG will 
+                  attempt to provide an optimal mapping if use_numa is set to true. 
 
 </pre>
 ## LDAU options
@@ -1685,7 +1867,7 @@
     <b>Default:</b>      ""
     <b>Allowed:</b>      
     <b>Description:</b>  Hubbard U parameter for each atomic species using the format 
-                  Hubbard_U="Ni 6.5" 
+                  Hubbard_U="Ni 6.5 3d 0.0 0.0 0.0" 
 
     <b>Key name:</b>     ldaU_mode
     <b>Required:</b>     no
@@ -2334,6 +2516,17 @@
     <b>Default:</b>      "true"
     <b>Description:</b>  if set to true, we use Cpdgemr2d to change matrix distribution 
 
+    <b>Key name:</b>     use_gpu_fd
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Expert:</b>       No
+    <b>Experimental:</b> Yes
+    <b>Default:</b>      "false"
+    <b>Description:</b>  Use gpus for kohn-sham orbital finite differencing. Depending on 
+                  the balance of hardware characteristics this can provide a 
+                  significant speedup but individual testing is required. 
+                  Experimental. 
+
     <b>Key name:</b>     vxc_diag_nmax
     <b>Required:</b>     no
     <b>Key type:</b>     integer
@@ -2381,7 +2574,7 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "None"
-    <b>Allowed:</b>      "potential and charge density" "wave functions" "None" 
+    <b>Allowed:</b>      "wave functions" "potential and charge density" "None" 
     <b>Description:</b>  z_average_output_mode. 
 
 </pre>
