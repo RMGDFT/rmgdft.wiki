@@ -3,7 +3,7 @@ RMG uses [Cmake](http://www.cmake.org) to manage the build process.[Cmake](http:
 ### Supported platforms
 * Most modern linux distributions on X86_64 hardware platforms.
 * Power PC platforms.
-* Cray XK/XE.
+* Cray Systems.
 * Microsoft windows using the Windows Subsystem for Linux layer.
 
 ### Minimum prerequisites
