@@ -56,3 +56,17 @@ In order to successfully complete all of the tests your machine should have at l
 ### Troubleshooting
 If your platform supports modules you may not have the correct set of modules loaded. Try the command `module avail` to see if your system supports modules and what is available.
 If you run into problems you can ask for help at the [issue tracker.](https://github.com/RMGDFT/rmgdft/issues?q=is%3Aopen+is%3Aissue+label%3A%22Build+instructions%22)<BR>
+
+### System specific: Frontier at ORNL
+As of 07/09/23 the following recipe works on Frontier<BR><BR>
+` module load cmake`<BR>
+` module load PrgEnv-gnu/8.3.3`<BR>
+` module load bzip2`<BR>
+` module load boost/1.79.0`<BR>
+` module load cray-fftw`<BR>
+` module load cray-hdf5-parallel`<BR>
+` module load craype-accel-amd-gfx90a`<BR>
+` module load rocm/5.4.3`<BR>
+` export MPICH_GPU_SUPPORT_ENABLED=0`<BR>
+` cmake -DRMG_HIP_ENABLED=1 ..`<BR>
+` make -j32 rmg-gpu`<BR>
