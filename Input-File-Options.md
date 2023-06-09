@@ -63,8 +63,8 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "false"
-    <b>Description:</b>  if set true, anti-feromagnetic will be forced by symmetry 
-                  operation if exist 
+    <b>Description:</b>  If true, anti-feromagnetic will be forced by symmetry operation if 
+                  possible. 
 
     <b>Key name:</b>     STM_bias
     <b>Required:</b>     no
@@ -73,7 +73,7 @@
     <b>Experimental:</b> No
     <b>Default:</b>      "-1.0 1.0"
     <b>Allowed:</b>      
-    <b>Description:</b>  bias (in unit of Volt) for STM calculation 
+    <b>Description:</b>  Bias (in unit of Volt) for STM calculation 
 
     <b>Key name:</b>     STM_height
     <b>Required:</b>     no
@@ -82,7 +82,7 @@
     <b>Experimental:</b> No
     <b>Default:</b>      "2.0 4.0"
     <b>Allowed:</b>      
-    <b>Description:</b>  height range for STM calculation 
+    <b>Description:</b>  Height range for STM calculation 
 
     <b>Key name:</b>     a_length
     <b>Required:</b>     no
@@ -93,6 +93,16 @@
     <b>Max value:</b>    unlimited
     <b>Default:</b>      0.000000e+00
     <b>Description:</b>  First lattice constant. 
+
+    <b>Key name:</b>     afd_cfac
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    0.000000e+00
+    <b>Max value:</b>    10.000000
+    <b>Default:</b>      0.000000e+00
+    <b>Description:</b>  Manual setting for the adaptive finite differencing parameter. 
 
     <b>Key name:</b>     b_length
     <b>Required:</b>     no
@@ -120,10 +130,10 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "Quench Electrons"
-    <b>Allowed:</b>      "Exx Only" "NEB Relax" "STM" "Band Structure Only" "Psi Plot" 
-                  "Plot" "Constant Pressure And Energy" "TDDFT" "Dimer Relax" 
-                  "Constant Temperature And Energy" "Constant Volume And Energy" 
-                  "Relax Structure" "Quench Electrons" 
+    <b>Allowed:</b>      "NSCF" "Constant Temperature And Energy" "Constant Volume And 
+                  Energy" "Dimer Relax" "TDDFT" "Relax Structure" "Constant Pressure 
+                  And Energy" "Quench Electrons" "Plot" "Psi Plot" "Band Structure 
+                  Only" "STM" "NEB Relax" "Exx Only" 
     <b>Description:</b>  Type of calculation to perform. 
 
     <b>Key name:</b>     cell_relax
@@ -169,6 +179,14 @@
     <b>Default:</b>      "true"
     <b>Description:</b>  Flag indicating whether or not parallel output wavefunction file 
                   uses compressed format. 
+
+    <b>Key name:</b>     compute_direct
+    <b>Required:</b>     no
+    <b>Key type:</b>     boolean
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Default:</b>      "false"
+    <b>Description:</b>  If true then direct energy values are computed for QMCPACK. 
 
     <b>Key name:</b>     description
     <b>Required:</b>     no
@@ -304,7 +322,7 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "false"
-    <b>Description:</b>  if set true, calculate noncollinear 
+    <b>Description:</b>  If set true, noncollinear calculation. 
 
     <b>Key name:</b>     nvme_orbitals
     <b>Required:</b>     no
@@ -452,7 +470,7 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "false"
-    <b>Description:</b>  if set true, calculate with spinorbit coupling 
+    <b>Description:</b>  If set true, spinorbit coupling calculation. 
 
     <b>Key name:</b>     start_mode
     <b>Required:</b>     no
@@ -709,9 +727,9 @@
     <b>Key type:</b>     integer
     <b>Expert:</b>       No
     <b>Experimental:</b> No
-    <b>Min value:</b>    0
+    <b>Min value:</b>    1
     <b>Max value:</b>    4
-    <b>Default:</b>      0
+    <b>Default:</b>      2
     <b>Description:</b>  Ratio of the potential grid density to the wavefunction grid 
                   density. For example if the wavefunction grid is (72,72,72) and 
                   potential_grid_refinement = "2" then the potential grid would be 
@@ -729,11 +747,13 @@
 
     <b>Key name:</b>     use_symmetry
     <b>Required:</b>     no
-    <b>Key type:</b>     boolean
+    <b>Key type:</b>     integer
     <b>Expert:</b>       No
     <b>Experimental:</b> No
-    <b>Default:</b>      "true"
-    <b>Description:</b>  For non-gamma point, always true, for gamma point, optional 
+    <b>Min value:</b>    0
+    <b>Max value:</b>    2
+    <b>Default:</b>      2
+    <b>Description:</b>  0: never use symmetry, 1: always use symmetry, 
 
     <b>Key name:</b>     wavefunction_grid
     <b>Required:</b>     no
@@ -748,6 +768,16 @@
 ## Pseudopotential related options
 
 <pre>
+    <b>Key name:</b>     all_electron_parm
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Expert:</b>       Yes
+    <b>Experimental:</b> Yes
+    <b>Min value:</b>    1
+    <b>Max value:</b>    12
+    <b>Default:</b>      4
+    <b>Description:</b>  Gygi all electron parameter. 
+
     <b>Key name:</b>     atomic_orbital_type
     <b>Required:</b>     no
     <b>Key type:</b>     string
@@ -767,15 +797,6 @@
     <b>Default:</b>      0.800000
     <b>Description:</b>  
 
-    <b>Key name:</b>     filter_dpot
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Expert:</b>       Yes
-    <b>Experimental:</b> No
-    <b>Default:</b>      "false"
-    <b>Description:</b>  Flag indicating whether or not to filter density dependent 
-                  potentials. 
-
     <b>Key name:</b>     filter_factor
     <b>Required:</b>     no
     <b>Key type:</b>     double
@@ -792,9 +813,9 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "sg15"
-    <b>Allowed:</b>      "nc_accuracy" "sg15" "ultrasoft" 
+    <b>Allowed:</b>      "all_electron" "nc_accuracy" "sg15" "ultrasoft" 
     <b>Description:</b>  Internal pseudopotential type. Choices are sg15, ultrasoft, 
-                  nc_accuracy 
+                  nc_accuracy or all_electron 
 
     <b>Key name:</b>     localize_localpp
     <b>Required:</b>     no
@@ -960,13 +981,13 @@
     <b>Expert:</b>       Yes
     <b>Experimental:</b> No
     <b>Min value:</b>    6
-    <b>Max value:</b>    10
+    <b>Max value:</b>    12
     <b>Default:</b>      8
     <b>Description:</b>  RMG uses finite differencing to represent the kinetic energy 
                   operator and the accuracy of the representation is controllable by 
                   the kohn_sham_fd_order parameter. The default is 8 and is fine for 
-                  most purposes but higher accuracy is obtainable with 10th order at 
-                  the cost of some additional computational expense. 
+                  most purposes but higher accuracy is obtainable with 10th or 12th 
+                  order at the cost of some additional computational expense. 
 
     <b>Key name:</b>     kohn_sham_mg_levels
     <b>Required:</b>     no
@@ -1132,7 +1153,7 @@
     <b>Min value:</b>    0
     <b>Max value:</b>    5
     <b>Default:</b>      2
-    <b>Description:</b>  order of Methefessel Paxton occupation. 
+    <b>Description:</b>  Order of Methefessel Paxton occupation. 
 
     <b>Key name:</b>     dos_broading
     <b>Required:</b>     no
@@ -1180,8 +1201,8 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "Fermi Dirac"
-    <b>Allowed:</b>      "MethfesselPaxton" "Cold Smearing" "Error Function" "Gaussian" 
-                  "Fermi Dirac" "Fixed" 
+    <b>Allowed:</b>      "Tetrahedron" "MethfesselPaxton" "Cold Smearing" "Error Function" 
+                  "Gaussian" "Fermi Dirac" "Fixed" 
     <b>Description:</b>  RMG supports several different ways of specifying orbital 
                   occupations. For a spin polarized system one may specify the 
                   occupations for up and down separately. In the case of a non-zero 
@@ -1220,6 +1241,15 @@
                   states_count_and_occupation. Total number of states must match 
                   spin down occupation string. 
 
+    <b>Key name:</b>     tetra_method
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Default:</b>      "Bloechl"
+    <b>Allowed:</b>      "Optimized" "Linear" "Bloechl" 
+    <b>Description:</b>  tetrahedron method to use 
+
     <b>Key name:</b>     unoccupied_states_per_kpoint
     <b>Required:</b>     no
     <b>Key type:</b>     integer
@@ -1245,16 +1275,6 @@
     <b>Default:</b>      5
     <b>Description:</b>  Number of previous steps to use when Broyden mixing is used to 
                   update the charge density. 
-
-    <b>Key name:</b>     charge_broyden_scale
-    <b>Required:</b>     no
-    <b>Key type:</b>     double
-    <b>Expert:</b>       No
-    <b>Experimental:</b> No
-    <b>Min value:</b>    0.000000e+00
-    <b>Max value:</b>    1.000000
-    <b>Default:</b>      0.500000
-    <b>Description:</b>  
 
     <b>Key name:</b>     charge_density_mixing
     <b>Required:</b>     no
@@ -1284,7 +1304,7 @@
     <b>Key type:</b>     boolean
     <b>Expert:</b>       No
     <b>Experimental:</b> No
-    <b>Default:</b>      "false"
+    <b>Default:</b>      "true"
     <b>Description:</b>  if set true, charge density mixing the residual in G space 
 
     <b>Key name:</b>     charge_pulay_order
@@ -1308,22 +1328,12 @@
     <b>Default:</b>      100
     <b>Description:</b>  charge Pulay mixing reset steps. 
 
-    <b>Key name:</b>     charge_pulay_scale
-    <b>Required:</b>     no
-    <b>Key type:</b>     double
-    <b>Expert:</b>       No
-    <b>Experimental:</b> No
-    <b>Min value:</b>    0.000000e+00
-    <b>Max value:</b>    1.000000
-    <b>Default:</b>      0.500000
-    <b>Description:</b>  
-
     <b>Key name:</b>     drho_precond
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
     <b>Expert:</b>       No
     <b>Experimental:</b> No
-    <b>Default:</b>      "false"
+    <b>Default:</b>      "true"
     <b>Description:</b>  if set true, charge density residual is preconded with 
                   q^2/(q^2+q0^2) 
 
@@ -1334,7 +1344,7 @@
     <b>Experimental:</b> No
     <b>Min value:</b>    0.000000e+00
     <b>Max value:</b>    10.000000
-    <b>Default:</b>      0.500000
+    <b>Default:</b>      0.250000
     <b>Description:</b>  preconding the charge density residual by q^2/(q^2+q0^2) 
 
     <b>Key name:</b>     ldau_mixing
@@ -1691,7 +1701,7 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Min value:</b>    4
-    <b>Max value:</b>    512
+    <b>Max value:</b>    2048
     <b>Default:</b>      32
     <b>Description:</b>  Block size to use with scalapack. Optimal value is dependent on 
                   matrix size and system hardware. 
@@ -1805,7 +1815,8 @@
     <b>Min value:</b>    1
     <b>Max value:</b>    2147483647
     <b>Default:</b>      64
-    <b>Description:</b>  state_block used in nlforce. 
+    <b>Description:</b>  State block size used in nlforce. Larger values require more 
+                  memory but can 
 
     <b>Key name:</b>     use_alt_zgemm
     <b>Required:</b>     no
@@ -2157,6 +2168,26 @@
     <b>Default:</b>      1.000000e-07
     <b>Description:</b>  Test final energy tolerance. 
 
+    <b>Key name:</b>     test_steps
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    0
+    <b>Max value:</b>    1000
+    <b>Default:</b>      0
+    <b>Description:</b>  Expected number of scf steps for testing. 
+
+    <b>Key name:</b>     test_steps_tolerance
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    0
+    <b>Max value:</b>    10
+    <b>Default:</b>      1
+    <b>Description:</b>  Test scf steps tolerance. 
+
 </pre>
 ## Miscellaneous options
 
@@ -2250,7 +2281,7 @@
     <b>Key type:</b>     boolean
     <b>Expert:</b>       No
     <b>Experimental:</b> No
-    <b>Default:</b>      "true"
+    <b>Default:</b>      "false"
     <b>Description:</b>  if set true, charge density is printed out in cube format 
 
     <b>Key name:</b>     cube_states_list
@@ -2348,14 +2379,14 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "false"
-    <b>Description:</b>  if set true, calculate the exact exchange integrals 
+    <b>Description:</b>  If set true, calculate the exact exchange integrals. 
 
     <b>Key name:</b>     fast_density
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
-    <b>Expert:</b>       No
+    <b>Expert:</b>       Yes
     <b>Experimental:</b> No
-    <b>Default:</b>      "true"
+    <b>Default:</b>      "false"
     <b>Description:</b>  Use a faster but less accurate method to generate the charge 
                   density from the electronic wavefunctions. As the cutoff 
                   (grid-density) increases this method improves in accuracy. This 
@@ -2425,22 +2456,6 @@
     <b>Description:</b>  List of kpoints to use in a bandstructure calculation. For more 
                   detailed information look at the github wiki page on kpoint 
                   calculations. 
-
-    <b>Key name:</b>     laplacian_autocoeff
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Expert:</b>       Yes
-    <b>Experimental:</b> No
-    <b>Default:</b>      "false"
-    <b>Description:</b>  if set to true, we use LaplacianCoeff.cpp to generate coeff 
-
-    <b>Key name:</b>     laplacian_offdiag
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Expert:</b>       Yes
-    <b>Experimental:</b> No
-    <b>Default:</b>      "false"
-    <b>Description:</b>  if set to true, we use LaplacianCoeff.cpp to generate coeff 
 
     <b>Key name:</b>     lcao_use_empty_orbitals
     <b>Required:</b>     no
