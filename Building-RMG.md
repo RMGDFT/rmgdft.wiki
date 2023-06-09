@@ -59,13 +59,22 @@ If you run into problems you can ask for help at the [issue tracker.](https://gi
 
 ### System specific: Frontier at ORNL
 As of 07/09/23 the following module and cmake command works on Frontier<BR><BR>
-` module load cmake`<BR>
-` module load PrgEnv-gnu/8.3.3`<BR>
-` module load bzip2`<BR>
-` module load boost/1.79.0`<BR>
-` module load cray-fftw`<BR>
-` module load cray-hdf5-parallel`<BR>
-` module load craype-accel-amd-gfx90a`<BR>
-` module load rocm/5.4.3`<BR>
-` export MPICH_GPU_SUPPORT_ENABLED=0`<BR>
-` cmake -DRMG_HIP_ENABLED=1 ..`<BR>
+`module load cmake`<BR>
+`module load PrgEnv-gnu/8.3.3`<BR>
+`module load bzip2`<BR>
+`module load boost/1.79.0`<BR>
+`module load cray-fftw`<BR>
+`module load cray-hdf5-parallel`<BR>
+`module load craype-accel-amd-gfx90a`<BR>
+`module load rocm/5.4.3`<BR>
+`export MPICH_GPU_SUPPORT_ENABLED=0`<BR>
+`cmake -DRMG_HIP_ENABLED=1 ..`<BR>
+`make -j32 rmg-gpu`<BR>
+
+### System specific: NERSC machine Perlmutter
+As of 07/09/23 the following module and cmake command works on Perlmutter<BR><BR>
+`module load cmake`<BR>
+`module load cray-fftw`<BR>
+`module load cray-hdf5-parallel`<BR>
+`cmake -DRMG_CUDA_ENABLED=1 -DCMAKE_Cuda_COMPILER=/opt/nvidia/hpc_sdk/Linux_x86_64/22.5/cuda/11.7/bin/nvcc ..`<BR>
+`make -j32 rmg-gpu`
