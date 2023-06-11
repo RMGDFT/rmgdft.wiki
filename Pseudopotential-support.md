@@ -6,6 +6,8 @@ RMG is normally built with internal pseudo potential support enabled which provi
  The GBRV potentials are softer than the SG15 or PseudoDojo potentials but are not suitable for use with hybrid functionals. They may be selected by adding the following line to your input file.<BR><BR>
 `internal_pseudo_type="ultrasoft"`<BR><BR>
 
+RMG also has support for using internally generated all-electron pseudopotentials using the method described here [All-Electron Plane-Wave Electronic Structure Calculations](https://pubs.acs.org/doi/full/10.1021/acs.jctc.2c01191) by F. Gygi. This option is experimental and is intended to be used by experts/developers for pseudopotential verification. Unless you fall into that category you should not select this option which can be chose with.<BR><BR>
+`internal_pseudo_type="all_electron"`<BR><BR>  
 
 # External pseudo potentials
 Some types of calculations may require pseudo potentials with specific features not provided by any of the internal potentials. These include spin-orbit calculations and some [pseudopotentials](https://pseudopotentiallibrary.org/) with many-body corrections. These may be specified in the input file and RMG currently supports both the [UPF v2.0.1](http://www.quantum-espresso.org/pseudopotentials/unified-pseudopotential-format) and the [XML format](http://www.quantum-simulation.org/schemas/species.xsd).
