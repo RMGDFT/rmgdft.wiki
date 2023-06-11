@@ -1,9 +1,9 @@
 # Internal pseudo potentials
 RMG is normally built with internal pseudo potential support enabled which provides three sets of pseudo potentials compiled into the executable file. These are the [GBRV 1.5](https://www.physics.rutgers.edu/gbrv/) ultrasoft pseudo potentials, the [PseudoDojo](http://www.pseudo-dojo.org/) ONCV stringent pseudo potentials and the [SG15](http://www.quantum-simulation.org/potentials/sg15_oncv/) pseudo potentials generated using the [ONCVPP](http://www.mat-simresearch.com/) code. The SG15 variants are the default and are suitable for a wide range of problems. No additional action is required in order to use the SG15 potentials. Most of the SG15 potentials do not use core corrections and are compatible with hybrid XC functionals. The PseudDojo potentials do use core corrections and are incompatible with hybrid functionals. They may selected by adding the following line to your input file.<BR><BR>
+`internal_pseudo_type="sg15"`<BR><BR>
 `internal_pseudo_type="nc_accuracy"`<BR><BR>
 
  The GBRV potentials are softer than the SG15 or PseudoDojo potentials but are not suitable for use with hybrid functionals. They may be selected by adding the following line to your input file.<BR><BR>
-
 `internal_pseudo_type="ultrasoft"`<BR><BR>
 
 
