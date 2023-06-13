@@ -68,4 +68,4 @@ A sample job file for frontier is available [here.](https://raw.githubuserconten
 A sample job file for summit is available [here.](https://raw.githubusercontent.com/RMGDFT/rmgdft/b4dd46310b84139786dc7e88a9caa1093b0cec30/scripts/jobfiles/summit.job)
 
 # System specific: NERSC machine Perlmutter
-A sample job file for perlmutter is availble [here.](https://raw.githubusercontent.com/RMGDFT/rmgdft/develop/scripts/jobfiles/perlmutter.gpu)
+A sample job file for perlmutter is available [here.](https://raw.githubusercontent.com/RMGDFT/rmgdft/develop/scripts/jobfiles/perlmutter.gpu)
