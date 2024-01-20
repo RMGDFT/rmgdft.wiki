@@ -13,6 +13,6 @@ The Delta test was developed to test the accuracy and reproducibility of DFT cod
 <img src="https://github.com/RMGDFT/AFD_5.3/blob/main/DFT_benchmark_Delta_v3-1/RMG/Delta_SSSP_RMG_v5.2_AFD8th/delta.png">
  RMG Delta test results. Average value = 0.298meV, VASP = 0.3meV, Quantum Espresso = 0.3meV<BR>
 
-[https://rdcu.be/dwtYr]
+([https://rdcu.be/dwtYr])
  
 </p>
