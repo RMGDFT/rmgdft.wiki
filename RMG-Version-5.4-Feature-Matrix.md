@@ -3,7 +3,7 @@
 |---------|--------------|
 |Ultrasoft pseudopotentials (USPP)|Yes using UPF2 format.|
 |Norm conserving pseudopotentials (NCPP)|Yes using UPF2 format.|
-|GPU accelerators|AMD and Nvidia hardware fully supported.|
+|GPU accelerators|AMD, Intel and Nvidia hardware fully supported.|
 |Structure optimization|Yes.|
 |Molecular dynamics|Yes including both Constant Volume and Energy and Constant Temperature and Energy.|
 |Van der Waals using vdwDF|Yes including forces. Stress in progress.|
