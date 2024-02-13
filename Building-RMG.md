@@ -69,6 +69,18 @@ As of 07/09/23 the following module and cmake command works on Frontier<BR><BR>
 `module load rocm/5.4.3`<BR>
 `export MPICH_GPU_SUPPORT_ENABLED=0`<BR>
 `cmake -DRMG_HIP_ENABLED=1 ..`<BR>
+`make -j32 rmg-gpu`<BR><BR>
+As of 02/13/24 the following may be used to build the develop branch of RMG using ROCM 6.0 on Frontier<BR><BR>
+`module load cmake`<BR>
+`module load PrgEnv-gnu-amd/8.5.0`<BR>
+`module load bzip2`<BR>
+`module load boost/1.79.0`<BR>
+`module load cray-fftw`<BR>
+`module load cray-hdf5-parallel`<BR>
+`module load craype-accel-amd-gfx90a`<BR>
+`module load amd-mixed/6.0.0`<BR>
+`export MPICH_GPU_SUPPORT_ENABLED=0`<BR>
+`cmake -DRMG_HIP_ENABLED=1 ..`<BR>
 `make -j32 rmg-gpu`<BR>
 
 ### System specific: Summit at ORNL
