@@ -130,10 +130,10 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "Quench Electrons"
-    <b>Allowed:</b>      "NSCF" "Constant Temperature And Energy" "Constant Volume And 
-                  Energy" "Dimer Relax" "TDDFT" "Relax Structure" "Constant Pressure 
-                  And Energy" "Quench Electrons" "Plot" "Psi Plot" "Band Structure 
-                  Only" "STM" "NEB Relax" "Exx Only" 
+    <b>Allowed:</b>      "NSCF" "Exx Only" "Dimer Relax" "Psi Plot" "NEB Relax" "Plot" 
+                  "Constant Temperature And Energy" "STM" "Band Structure Only" 
+                  "Constant Pressure And Energy" "Constant Volume And Energy" 
+                  "TDDFT" "Relax Structure" "Quench Electrons" 
     <b>Description:</b>  Type of calculation to perform. 
 
     <b>Key name:</b>     cell_relax
@@ -180,14 +180,6 @@
     <b>Description:</b>  Flag indicating whether or not parallel output wavefunction file 
                   uses compressed format. 
 
-    <b>Key name:</b>     compute_direct
-    <b>Required:</b>     no
-    <b>Key type:</b>     boolean
-    <b>Expert:</b>       No
-    <b>Experimental:</b> No
-    <b>Default:</b>      "false"
-    <b>Description:</b>  If true then direct energy values are computed for QMCPACK. 
-
     <b>Key name:</b>     description
     <b>Required:</b>     no
     <b>Key type:</b>     string
@@ -196,6 +188,16 @@
     <b>Default:</b>      ""
     <b>Allowed:</b>      
     <b>Description:</b>  Description of the run. 
+
+    <b>Key name:</b>     drho_precond_type
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Default:</b>      "Resta"
+    <b>Allowed:</b>      "Kerker" "Resta" 
+    <b>Description:</b>  Density mixing preconditioner method. Resta or Kerker are 
+                  supported. 
 
     <b>Key name:</b>     energy_convergence_criterion
     <b>Required:</b>     no
@@ -255,6 +257,16 @@
     <b>Allowed:</b>      "none" "gygi-baldereschi" 
     <b>Description:</b>  Exact exchange method for handling exx divergence at G=0. 
 
+    <b>Key name:</b>     freeze_ldaU_steps
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    1
+    <b>Max value:</b>    2147483647
+    <b>Default:</b>      500
+    <b>Description:</b>  freeze the ldaU occupations ns_occ after this step. 
+
     <b>Key name:</b>     gpu_managed_memory
     <b>Required:</b>     no
     <b>Key type:</b>     boolean
@@ -312,7 +324,7 @@
     <b>Experimental:</b> No
     <b>Min value:</b>    0
     <b>Max value:</b>    2147483647
-    <b>Default:</b>      500
+    <b>Default:</b>      100
     <b>Description:</b>  Maximum number of self consistent steps to perform. Inner loop for 
                   hybrid functionals. 
 
@@ -478,8 +490,8 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "LCAO Start"
-    <b>Allowed:</b>      "Modified LCAO Start" "Restart TDDFT" "Start TDDFT" "FIREBALL 
-                  Start" "Gaussian Start" "LCAO Start" "Restart From File" "Random 
+    <b>Allowed:</b>      "Modified LCAO Start" "Restart TDDFT" "Start TDDFT" "Gaussian 
+                  Start" "FIREBALL Start" "LCAO Start" "Restart From File" "Random 
                   Start" 
     <b>Description:</b>  Type of run. 
 
@@ -526,7 +538,7 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "None"
-    <b>Allowed:</b>      "DFT-D3" "Grimme-D2" "DFT-D2" "None" 
+    <b>Allowed:</b>      "DFT-D3" "DFT-D2" "Grimme-D2" "None" 
     <b>Description:</b>  Type of vdw correction 
 
     <b>Key name:</b>     vdwdf_grid_type
@@ -534,7 +546,7 @@
     <b>Key type:</b>     string
     <b>Expert:</b>       No
     <b>Experimental:</b> No
-    <b>Default:</b>      "Coarse"
+    <b>Default:</b>      "Fine"
     <b>Allowed:</b>      "Fine" "Coarse" 
     <b>Description:</b>  Type of grid to use when computing vdw-df correlation. 
 
@@ -634,9 +646,9 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "None"
-    <b>Allowed:</b>      "Orthorhombic Primitive" "Monoclinic Primitive" "Tetragonal 
-                  Primitive" "Hexagonal Primitive" "Cubic Body Centered" "Triclinic 
-                  Primitive" "Cubic Face Centered" "Cubic Primitive" "None" 
+    <b>Allowed:</b>      "Triclinic Primitive" "Tetragonal Primitive" "Hexagonal Primitive" 
+                  "Cubic Body Centered" "Cubic Face Centered" "Cubic Primitive" 
+                  "Orthorhombic Primitive" "Monoclinic Primitive" "None" 
     <b>Description:</b>  Bravais Lattice Type. 
 
     <b>Key name:</b>     cell_movable
@@ -703,13 +715,22 @@
     <b>Default:</b>      "1 1 1 "
     <b>Description:</b>  Three-D layout of the kpoint mesh. 
 
+    <b>Key name:</b>     kpoint_units
+    <b>Required:</b>     no
+    <b>Key type:</b>     string
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Default:</b>      "Reciprocal lattice"
+    <b>Allowed:</b>      "2pi/alat" "Reciprocal lattice" 
+    <b>Description:</b>  kpoint units for reading kpoint 
+
     <b>Key name:</b>     lattice_units
     <b>Required:</b>     no
     <b>Key type:</b>     string
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "Bohr"
-    <b>Allowed:</b>      "Alat" "Angstrom" "Bohr" 
+    <b>Allowed:</b>      "Angstrom" "Alat" "Bohr" 
     <b>Description:</b>  Units for the lattice vectors 
 
     <b>Key name:</b>     lattice_vector
@@ -813,7 +834,7 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "sg15"
-    <b>Allowed:</b>      "all_electron" "nc_accuracy" "sg15" "ultrasoft" 
+    <b>Allowed:</b>      "nc_standard" "nc_accuracy" "sg15" "all_electron" "ultrasoft" 
     <b>Description:</b>  Internal pseudopotential type. Choices are sg15, ultrasoft, 
                   nc_accuracy or all_electron 
 
@@ -960,7 +981,7 @@
     <b>Experimental:</b> No
     <b>Min value:</b>    0
     <b>Max value:</b>    8
-    <b>Default:</b>      4
+    <b>Default:</b>      0
     <b>Description:</b>  If the davidson solver is selected this parameter controls the 
                   number of multigrid steps to use before enabling davidson. 
 
@@ -1066,6 +1087,18 @@
     <b>Description:</b>  Smoothing timestep to use on the fine grid in the the kohn-sham 
                   multigrid preconditioner. 
 
+    <b>Key name:</b>     prolong_order
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Expert:</b>       Yes
+    <b>Experimental:</b> No
+    <b>Min value:</b>    0
+    <b>Max value:</b>    12
+    <b>Default:</b>      10
+    <b>Description:</b>  Debug option that controls interpolation order used to form the 
+                  charge density and to compute the kinetic component of stress. If 
+                  a value of 0 is selected then an FFT will be used. 
+
     <b>Key name:</b>     unoccupied_tol_factor
     <b>Required:</b>     no
     <b>Key type:</b>     double
@@ -1088,13 +1121,14 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "AUTO_XC"
-    <b>Allowed:</b>      "hartree-fock" "VDW-DF" "vdw-df" "gaupbe" "HSE" "PBE0" "mgga tb09" 
-                  "TB09" "VDW-DF-CX" "optbk88" "AUTO_XC" "BLYP" "hse" "tb09" "GGA 
-                  BLYP" "GGA XB CP" "ev93" "GGA XP CP" "Q2D" "pbe0" "PW91" "pbe" 
-                  "bp" "vdw-df-c09" "optb86b" "pbesol" "pw91" "b86bpbe" "BP" "blyp" 
-                  "PBE" "pz" "PZ" "LDA" "hcth" "revpbe" "m06l" "REVPBE" "vdw-df-cx" 
-                  "pw86pbe" "B3LYP" "PW86PBE" "PBESOL" "sla+pw+pbe+vdw1" "sogga" 
-                  "q2d" "MGGA TB09" "GGA PBE" "wc" "tpss" "HCTH" "b3lyp" "olyp" 
+    <b>Allowed:</b>      "hartree-fock" "vdw-df-c09" "sla+pw+pbe+vdw1" "VDW-DF" "vdw-df" 
+                  "gaupbe" "B3LYP" "hse" "mgga tb09" "AUTO_XC" "m06l" "VDW-DF-CX" 
+                  "tpss" "ev93" "optbk88" "sogga" "wc" "HSE" "HCTH" "hcth" "Q2D" 
+                  "q2d" "PBESOL" "tb09" "b86bpbe" "PW86PBE" "PBE0" "MGGA TB09" 
+                  "pw86pbe" "REVPBE" "pbe" "revpbe" "GGA PBE" "BLYP" "pbe0" "pbesol" 
+                  "blyp" "PBE" "GGA XP CP" "pw91" "GGA XB CP" "TB09" "optb86b" 
+                  "olyp" "BP" "GGA BLYP" "bp" "b3lyp" "LDA" "vdw-df-cx" "PW91" "PZ" 
+                  "pz" 
     <b>Description:</b>  Most pseudopotentials specify the exchange correlation type they 
                   were generated with and the default value of AUTO_XC means that 
                   the type specified in the pseudopotial is what RMG will use. That 
@@ -1201,8 +1235,8 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "Fermi Dirac"
-    <b>Allowed:</b>      "Tetrahedron" "MethfesselPaxton" "Cold Smearing" "Error Function" 
-                  "Gaussian" "Fermi Dirac" "Fixed" 
+    <b>Allowed:</b>      "Error Function" "Gaussian" "Tetrahedron" "Fermi Dirac" 
+                  "MethfesselPaxton" "Cold Smearing" "Fixed" 
     <b>Description:</b>  RMG supports several different ways of specifying orbital 
                   occupations. For a spin polarized system one may specify the 
                   occupations for up and down separately. In the case of a non-zero 
@@ -1255,9 +1289,9 @@
     <b>Key type:</b>     integer
     <b>Expert:</b>       No
     <b>Experimental:</b> No
-    <b>Min value:</b>    0
+    <b>Min value:</b>    -2147483647
     <b>Max value:</b>    2147483647
-    <b>Default:</b>      10
+    <b>Default:</b>      -1
     <b>Description:</b>  The number of unoccupied orbitals. A value that is 15-20% of the 
                   number of occupied orbitals generally works well. 
 
@@ -1345,7 +1379,8 @@
     <b>Min value:</b>    0.000000e+00
     <b>Max value:</b>    10.000000
     <b>Default:</b>      0.250000
-    <b>Description:</b>  preconding the charge density residual by q^2/(q^2+q0^2) 
+    <b>Description:</b>  Kerker type preconditioning the charge density residual by 
+                  q^2/(q^2+q0^2) 
 
     <b>Key name:</b>     ldau_mixing
     <b>Required:</b>     no
@@ -1405,7 +1440,7 @@
     <b>Experimental:</b> No
     <b>Min value:</b>    0.000000e+00
     <b>Max value:</b>    4.000000
-    <b>Default:</b>      0.000000e+00
+    <b>Default:</b>      1.000000
     <b>Description:</b>  When set to a non-zero value this parameter causes RMG to perform 
                   a band by band update of the self-consistent potential during the 
                   course of an SCF step when the multigrid kohn_sham_solver is 
@@ -1416,6 +1451,17 @@
                   should only be used with Linear mixing. Even when the davidson 
                   solver is chosen this parameter may be used since the first few 
                   steps with davidson usually uses the multigrid solver. 
+
+    <b>Key name:</b>     resta_beta
+    <b>Required:</b>     no
+    <b>Key type:</b>     double
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    1.000000
+    <b>Max value:</b>    20.000000
+    <b>Default:</b>      8.000000
+    <b>Description:</b>  Beta parameter for resta charge density preconditioning. A good 
+                  estimate 
 
 </pre>
 ## Relaxation and Molecular dynamics options
@@ -1602,7 +1648,7 @@
     <b>Key type:</b>     string
     <b>Expert:</b>       No
     <b>Experimental:</b> No
-    <b>Default:</b>      "Fast Relax"
+    <b>Default:</b>      "LBFGS"
     <b>Allowed:</b>      "LBFGS" "MD Min" "Quick Min" "FIRE" "Fast Relax" 
     <b>Description:</b>  Type of relaxation method to use for structural optimizations. 
 
@@ -1712,7 +1758,7 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "auto"
-    <b>Allowed:</b>      "auto" "rocsolver" "elpa" "cusolver" "magma" "scalapack" "lapack" 
+    <b>Allowed:</b>      "rocsolver" "elpa" "cusolver" "auto" "scalapack" "magma" "lapack" 
     <b>Description:</b>  Driver type used for subspace diagonalization of the eigenvectors. 
 
     <b>Key name:</b>     subdiag_groups
@@ -1937,6 +1983,16 @@
     <b>Experimental:</b> No
     <b>Default:</b>      "Not done yet"
     <b>Description:</b>  cartesian coordinate of the point charge for tddft 
+
+    <b>Key name:</b>     tddft_start_state
+    <b>Required:</b>     no
+    <b>Key type:</b>     integer
+    <b>Expert:</b>       No
+    <b>Experimental:</b> No
+    <b>Min value:</b>    0
+    <b>Max value:</b>    2147483647
+    <b>Default:</b>      0
+    <b>Description:</b>  the starting state to use in tddft dynamics 
 
     <b>Key name:</b>     tddft_steps
     <b>Required:</b>     no
@@ -2589,7 +2645,7 @@
     <b>Expert:</b>       No
     <b>Experimental:</b> No
     <b>Default:</b>      "None"
-    <b>Allowed:</b>      "wave functions" "potential and charge density" "None" 
+    <b>Allowed:</b>      "potential and charge density" "wave functions" "None" 
     <b>Description:</b>  z_average_output_mode. 
 
 </pre>
