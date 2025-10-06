@@ -15,5 +15,6 @@
 |DFT+U with USPP|No.|
 |DFT+U with NCPP|Yes.|
 |Berry Phase|Yes.|
+|Meta GGA|Experimental but available via libxc.|
 |Exact exchange/hybrid functionals|Yes. Includes gamma and kpoint implementations. Supports GAUPBE, HSE0 and PBE0.|
 
