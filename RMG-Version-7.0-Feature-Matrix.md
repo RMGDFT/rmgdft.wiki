@@ -14,5 +14,6 @@
 |Spin orbit with NCPP|Yes including forces. Stress in progress.|
 |DFT+U with USPP|No.|
 |DFT+U with NCPP|Yes.|
+|Berry Phase|Yes.|
 |Exact exchange/hybrid functionals|Yes. Includes gamma and kpoint implementations. Supports GAUPBE, HSE0 and PBE0.|
 
