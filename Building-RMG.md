@@ -7,16 +7,16 @@ RMG uses [Cmake](http://www.cmake.org) to manage the build process.[Cmake](http:
 * Microsoft windows using the Windows Subsystem for Linux layer.
 
 ### Minimum prerequisites
-* Cmake v3.1 (earlier versions may work but have not been extensively tested)
+* Cmake v3.17 (earlier versions may work but have not been extensively tested)
 * Hardware platform with a 64 bit architecture.
-* C++ compiler that supports the C++17 standard. GCC versions 7 and higher are known to work.
+* C++ compiler that supports the C++20 standard. GCC versions 11 and higher are known to work.
 * Boost libraries. Versions 1.61 and higher.
 * Blas libraries.
 * Message passing (MPI) library that supports MPI_THREAD_SERIALIZED.
 
 ### Optional packages
-* Cuda GPU computing libraries version 9.0 or higher.
-* ROCM/HIP computing libraries version 5.4 or higher.
+* Cuda GPU computing libraries version 12.1 or higher.
+* ROCM/HIP computing libraries version 7.0 or higher.
 * Openbabel chemistry toolbox.
 * PLplot scientific plotting package.
 
@@ -58,47 +58,7 @@ If your platform supports modules you may not have the correct set of modules lo
 If you run into problems you can ask for help at the [issue tracker.](https://github.com/RMGDFT/rmgdft/issues?q=is%3Aopen+is%3Aissue+label%3A%22Build+instructions%22)<BR>
 
 ### System specific: Frontier at ORNL
-As of 07/09/23 the following module and cmake command works on Frontier<BR><BR>
-`module load cmake`<BR>
-`module load PrgEnv-gnu/8.3.3`<BR>
-`module load bzip2`<BR>
-`module load boost/1.79.0`<BR>
-`module load cray-fftw`<BR>
-`module load cray-hdf5-parallel`<BR>
-`module load craype-accel-amd-gfx90a`<BR>
-`module load rocm/5.4.3`<BR>
-`export MPICH_GPU_SUPPORT_ENABLED=0`<BR>
-`cmake -DRMG_HIP_ENABLED=1 ..`<BR>
-`make -j32 rmg-gpu`<BR><BR>
-As of 02/13/24 the following may be used to build the develop branch of RMG using ROCM 6.0 on Frontier<BR><BR>
-`module load cmake`<BR>
-`module load PrgEnv-gnu-amd/8.5.0`<BR>
-`module load bzip2`<BR>
-`module load boost/1.79.0`<BR>
-`module load cray-fftw`<BR>
-`module load cray-hdf5-parallel`<BR>
-`module load craype-accel-amd-gfx90a`<BR>
-`module load amd-mixed/6.0.0`<BR>
-`export MPICH_GPU_SUPPORT_ENABLED=0`<BR>
-`cmake -DRMG_HIP_ENABLED=1 ..`<BR>
-`make -j32 rmg-gpu`<BR>
-
-### System specific: Summit at ORNL
-As of 7/11/23 the following environment, module and cmake command work on Summit<BR> 
-`export FC=/sw/summit/gcc/9.1.0-alpha+20190716/bin/gfortran`<BR>
-`export CC=/sw/summit/gcc/9.1.0-alpha+20190716/bin/gcc`<BR>
-`export CXX=/sw/summit/gcc/9.1.0-alpha+20190716/bin/g++`<BR>
-`export BLA_VENDOR=OpenBLAS`<BR>
-`module load gcc`<BR>
-`module load boost`<BR>
-`module load openblas/0.3.15-omp`<BR>
-`module load cuda`<BR>
-`module load fftw`<BR>
-`module load hdf5`<BR>
-`module load cmake/3.20.2`<BR>
-`module load bzip2`<BR>
-`cmake -DRMG_CUDA_ENABLED=1 -DUSE_INTERNAL_SCALAPACK=1 ..`<BR>
-`make -j32 rmg-gpu`<BR>
+The root directory of the distribution contains build and job scripts for Frontier.<BR><BR>
 
 ### System specific: NERSC machine Perlmutter
 As of 07/09/23 the following module and cmake command works on Perlmutter<BR><BR>
